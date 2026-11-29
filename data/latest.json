@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29T06:02:49+00:00",
+ "at": "2026-11-29T13:27:13+00:00",
  "window": {
   "start": "2027-06-01",
   "end": "2027-08-31",
@@ -92,23 +92,23 @@
    "offers": 0,
    "summer": 0,
    "errors": [
-    "SEL 2027-06-19 → 2027-07-10: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "SEL 2027-07-13 → 2027-08-12: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "SEL 2027-08-09 → 2027-08-30: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "SEL 2027-06-19 → 2027-07-19: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "SEL 2027-07-16 → 2027-07-26: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "SEL 2027-08-12 → 2027-08-22: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
     "TYO 2027-06-07 → 2027-06-21: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "TYO 2027-06-19 → 2027-07-10: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "TYO 2027-07-13 → 2027-08-12: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "TYO 2027-08-09 → 2027-08-30: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "TYO 2027-06-19 → 2027-07-19: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "TYO 2027-07-16 → 2027-07-26: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "TYO 2027-08-12 → 2027-08-22: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
     "NYC 2027-06-07 → 2027-06-21: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "NYC 2027-06-19 → 2027-07-10: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "NYC 2027-07-13 → 2027-08-12: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "NYC 2027-08-09 → 2027-08-30: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "LAX 2027-06-19 → 2027-07-10: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "LAX 2027-07-13 → 2027-08-12: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "LAX 2027-08-09 → 2027-08-30: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "NZ 2027-06-19 → 2027-07-10: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "NZ 2027-07-13 → 2027-08-12: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "NZ 2027-08-09 → 2027-08-30: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead."
+    "NYC 2027-06-19 → 2027-07-19: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "NYC 2027-07-16 → 2027-07-26: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
+    "NYC 2027-08-12 → 2027-08-22: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "LAX 2027-06-19 → 2027-07-19: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "LAX 2027-07-16 → 2027-07-26: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "LAX 2027-08-12 → 2027-08-22: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
+    "NZ 2027-06-19 → 2027-07-19: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "NZ 2027-07-16 → 2027-07-26: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
+    "NZ 2027-08-12 → 2027-08-22: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range"
    ]
   },
   "etihad": {
@@ -126,7 +126,5 @@
    "errors": []
   }
  },
- "sent": [
-  "digest"
- ]
+ "sent": []
 }
