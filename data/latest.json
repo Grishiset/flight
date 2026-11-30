@@ -1,5 +1,5 @@
 {
- "at": "2026-11-30T17:43:22+00:00",
+ "at": "2026-11-30T19:32:50+00:00",
  "window": {
   "start": "2027-06-01",
   "end": "2027-08-31",
@@ -29,15 +29,15 @@
    "best": {
     "route_id": "TYO",
     "source": "google_flights",
-    "price_rub": 61050,
+    "price_rub": 48870,
     "depart": "2027-06-01",
-    "ret": "2027-06-11",
-    "airline": "Etihad Airways",
+    "ret": "2027-06-15",
+    "airline": "Hainan Airlines",
     "stops": 1,
     "origin": "SVO",
     "destination": "NRT",
-    "link": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA2LTAxIh8KA1NWTxIKMjAyNy0wNi0wMRoDQVVIKgJFWTIDODQ0Ih8KA0FVSBIKMjAyNy0wNi0wMhoDTlJUKgJFWTIDODAwagcIARIDU1ZPcgcIARIDTlJUGmASCjIwMjctMDYtMTEiHwoDTlJUEgoyMDI3LTA2LTExGgNBVUgqAkVZMgM4MDEiHwoDQVVIEgoyMDI3LTA2LTEyGgNTVk8qAkVZMgM4NDNqBwgBEgNOUlRyBwgBEgNTVk9AAUABQAFIAXABggELCP___________wGYAQE&curr=RUB&hl=ru&gl=RU",
-    "price_orig": 183150.0,
+    "link": "https://www.google.com/travel/flights/booking?tfs=CBwQAhphEgoyMDI3LTA2LTAxIiAKA1NWTxIKMjAyNy0wNi0wMRoDUEVLKgJIVTIENzk4NiIfCgNQRUsSCjIwMjctMDYtMDMaA05SVCoCSFUyAzQzOWoHCAESA1NWT3IHCAESA05SVBphEgoyMDI3LTA2LTE1Ih8KA05SVBIKMjAyNy0wNi0xNRoDUEVLKgJIVTIDNDQwIiAKA1BFSxIKMjAyNy0wNi0xNhoDU1ZPKgJIVTIENzk4NWoHCAESA05SVHIHCAESA1NWT0ABQAFAAUgBcAGCAQsI____________AZgBAQ&curr=RUB&hl=ru&gl=RU",
+    "price_orig": 146610.0,
     "currency_orig": "RUB",
     "note": null,
     "typical_range": null,
@@ -45,11 +45,44 @@
     "legs": null,
     "extra_rub": 0,
     "quoted_passengers": 3,
-    "total_price_rub": 183150,
-    "days": 10,
-    "airline_sites": []
+    "total_price_rub": 146610,
+    "days": 14,
+    "airline_sites": [
+     {
+      "name": "Hainan Airlines",
+      "url": "https://www.hainanairlines.com/"
+     }
+    ]
    },
    "top": [
+    {
+     "route_id": "TYO",
+     "source": "google_flights",
+     "price_rub": 48870,
+     "depart": "2027-06-01",
+     "ret": "2027-06-15",
+     "airline": "Hainan Airlines",
+     "stops": 1,
+     "origin": "SVO",
+     "destination": "NRT",
+     "link": "https://www.google.com/travel/flights/booking?tfs=CBwQAhphEgoyMDI3LTA2LTAxIiAKA1NWTxIKMjAyNy0wNi0wMRoDUEVLKgJIVTIENzk4NiIfCgNQRUsSCjIwMjctMDYtMDMaA05SVCoCSFUyAzQzOWoHCAESA1NWT3IHCAESA05SVBphEgoyMDI3LTA2LTE1Ih8KA05SVBIKMjAyNy0wNi0xNRoDUEVLKgJIVTIDNDQwIiAKA1BFSxIKMjAyNy0wNi0xNhoDU1ZPKgJIVTIENzk4NWoHCAESA05SVHIHCAESA1NWT0ABQAFAAUgBcAGCAQsI____________AZgBAQ&curr=RUB&hl=ru&gl=RU",
+     "price_orig": 146610.0,
+     "currency_orig": "RUB",
+     "note": null,
+     "typical_range": null,
+     "via": null,
+     "legs": null,
+     "extra_rub": 0,
+     "quoted_passengers": 3,
+     "total_price_rub": 146610,
+     "days": 14,
+     "airline_sites": [
+      {
+       "name": "Hainan Airlines",
+       "url": "https://www.hainanairlines.com/"
+      }
+     ]
+    },
     {
      "route_id": "TYO",
      "source": "google_flights",
@@ -72,34 +105,6 @@
      "total_price_rub": 183150,
      "days": 10,
      "airline_sites": []
-    },
-    {
-     "route_id": "TYO",
-     "source": "google_flights",
-     "price_rub": 69509,
-     "depart": "2027-06-07",
-     "ret": "2027-06-21",
-     "airline": "Qatar Airways",
-     "stops": 1,
-     "origin": "SVO",
-     "destination": "NRT",
-     "link": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA2LTA3Ih8KA1NWTxIKMjAyNy0wNi0wNxoDRE9IKgJRUjIDMzM4Ih8KA0RPSBIKMjAyNy0wNi0wNxoDTlJUKgJRUjIDODA4agcIARIDU1ZPcgcIARIDTlJUGmASCjIwMjctMDYtMjEiHwoDTlJUEgoyMDI3LTA2LTIxGgNET0gqAlFSMgM4MDkiHwoDRE9IEgoyMDI3LTA2LTIyGgNTVk8qAlFSMgMzMzdqBwgBEgNOUlRyBwgBEgNTVk9AAUABQAFIAXABggELCP___________wGYAQE&curr=RUB&hl=ru&gl=RU",
-     "price_orig": 208527.0,
-     "currency_orig": "RUB",
-     "note": null,
-     "typical_range": null,
-     "via": null,
-     "legs": null,
-     "extra_rub": 0,
-     "quoted_passengers": 3,
-     "total_price_rub": 208527,
-     "days": 14,
-     "airline_sites": [
-      {
-       "name": "Qatar Airways",
-       "url": "https://www.qatarairways.com/ru-ru/homepage.html"
-      }
-     ]
     },
     {
      "route_id": "TYO",
@@ -132,15 +137,15 @@
     {
      "route_id": "TYO",
      "source": "google_flights",
-     "price_rub": 76115,
-     "depart": "2027-06-07",
-     "ret": "2027-06-21",
+     "price_rub": 75900,
+     "depart": "2027-06-01",
+     "ret": "2027-06-15",
      "airline": "Etihad Airways",
      "stops": 1,
      "origin": "SVO",
      "destination": "NRT",
-     "link": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA2LTA3Ih8KA1NWTxIKMjAyNy0wNi0wNxoDQVVIKgJFWTIDODQyIh8KA0FVSBIKMjAyNy0wNi0wNxoDTlJUKgJFWTIDODAwagcIARIDU1ZPcgcIARIDTlJUGmASCjIwMjctMDYtMjEiHwoDTlJUEgoyMDI3LTA2LTIxGgNBVUgqAkVZMgM4MDEiHwoDQVVIEgoyMDI3LTA2LTIyGgNTVk8qAkVZMgM4NDFqBwgBEgNOUlRyBwgBEgNTVk9AAUABQAFIAXABggELCP___________wGYAQE&curr=RUB&hl=ru&gl=RU",
-     "price_orig": 228345.0,
+     "link": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA2LTAxIh8KA1NWTxIKMjAyNy0wNi0wMRoDQVVIKgJFWTIDODQyIh8KA0FVSBIKMjAyNy0wNi0wMRoDTlJUKgJFWTIDODAwagcIARIDU1ZPcgcIARIDTlJUGmASCjIwMjctMDYtMTUiHwoDTlJUEgoyMDI3LTA2LTE1GgNBVUgqAkVZMgM4MDEiHwoDQVVIEgoyMDI3LTA2LTE2GgNTVk8qAkVZMgM4NDVqBwgBEgNOUlRyBwgBEgNTVk9AAUABQAFIAXABggELCP___________wGYAQE&curr=RUB&hl=ru&gl=RU",
+     "price_orig": 227700.0,
      "currency_orig": "RUB",
      "note": null,
      "typical_range": null,
@@ -148,9 +153,37 @@
      "legs": null,
      "extra_rub": 0,
      "quoted_passengers": 3,
-     "total_price_rub": 228345,
+     "total_price_rub": 227700,
      "days": 14,
      "airline_sites": []
+    },
+    {
+     "route_id": "TYO",
+     "source": "google_flights",
+     "price_rub": 81272,
+     "depart": "2027-06-01",
+     "ret": "2027-06-15",
+     "airline": "Qatar Airways",
+     "stops": 1,
+     "origin": "SVO",
+     "destination": "NRT",
+     "link": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA2LTAxIh8KA1NWTxIKMjAyNy0wNi0wMRoDRE9IKgJRUjIDMzQwIh8KA0RPSBIKMjAyNy0wNi0wMhoDTlJUKgJRUjIDODA2agcIARIDU1ZPcgcIARIDTlJUGmASCjIwMjctMDYtMTUiHwoDTlJUEgoyMDI3LTA2LTE1GgNET0gqAlFSMgM4MDkiHwoDRE9IEgoyMDI3LTA2LTE2GgNTVk8qAlFSMgMzMzdqBwgBEgNOUlRyBwgBEgNTVk9AAUABQAFIAXABggELCP___________wGYAQE&curr=RUB&hl=ru&gl=RU",
+     "price_orig": 243816.0,
+     "currency_orig": "RUB",
+     "note": null,
+     "typical_range": null,
+     "via": null,
+     "legs": null,
+     "extra_rub": 0,
+     "quoted_passengers": 3,
+     "total_price_rub": 243816,
+     "days": 14,
+     "airline_sites": [
+      {
+       "name": "Qatar Airways",
+       "url": "https://www.qatarairways.com/ru-ru/homepage.html"
+      }
+     ]
     },
     {
      "route_id": "TYO",
@@ -174,21 +207,19 @@
      "total_price_rub": 289524,
      "days": 10,
      "airline_sites": []
-    }
-   ],
-   "by_source": {
-    "google_flights": {
+    },
+    {
      "route_id": "TYO",
      "source": "google_flights",
-     "price_rub": 61050,
+     "price_rub": 181755,
      "depart": "2027-06-01",
-     "ret": "2027-06-11",
-     "airline": "Etihad Airways",
-     "stops": 1,
+     "ret": "2027-06-15",
+     "airline": "Hainan Airlines / ANA",
+     "stops": 2,
      "origin": "SVO",
      "destination": "NRT",
-     "link": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA2LTAxIh8KA1NWTxIKMjAyNy0wNi0wMRoDQVVIKgJFWTIDODQ0Ih8KA0FVSBIKMjAyNy0wNi0wMhoDTlJUKgJFWTIDODAwagcIARIDU1ZPcgcIARIDTlJUGmASCjIwMjctMDYtMTEiHwoDTlJUEgoyMDI3LTA2LTExGgNBVUgqAkVZMgM4MDEiHwoDQVVIEgoyMDI3LTA2LTEyGgNTVk8qAkVZMgM4NDNqBwgBEgNOUlRyBwgBEgNTVk9AAUABQAFIAXABggELCP___________wGYAQE&curr=RUB&hl=ru&gl=RU",
-     "price_orig": 183150.0,
+     "link": "https://www.google.com/travel/flights/booking?tfs=CBwQAhphEgoyMDI3LTA2LTAxIiAKA1NWTxIKMjAyNy0wNi0wMRoDUEVLKgJIVTIENzk4NiIfCgNQRUsSCjIwMjctMDYtMDMaA05SVCoCSFUyAzQzOWoHCAESA1NWT3IHCAESA05SVBqCARIKMjAyNy0wNi0xNSIfCgNOUlQSCjIwMjctMDYtMTUaA0hHSCoCTkgyAzkyOSIgCgNIR0gSCjIwMjctMDYtMTUaA0hBSyoCSFUyBDcwNTYiHwoDSEFLEgoyMDI3LTA2LTE2GgNTVk8qAkhVMgM3NjVqBwgBEgNOUlRyBwgBEgNTVk9AAUABQAFIAXABggELCP___________wGYAQE&curr=RUB&hl=ru&gl=RU",
+     "price_orig": 545265.0,
      "currency_orig": "RUB",
      "note": null,
      "typical_range": null,
@@ -196,13 +227,52 @@
      "legs": null,
      "extra_rub": 0,
      "quoted_passengers": 3,
-     "total_price_rub": 183150,
-     "days": 10,
-     "airline_sites": []
+     "total_price_rub": 545265,
+     "days": 14,
+     "airline_sites": [
+      {
+       "name": "Hainan Airlines",
+       "url": "https://www.hainanairlines.com/"
+      },
+      {
+       "name": "ANA",
+       "url": "https://www.ana.co.jp/"
+      }
+     ]
+    }
+   ],
+   "by_source": {
+    "google_flights": {
+     "route_id": "TYO",
+     "source": "google_flights",
+     "price_rub": 48870,
+     "depart": "2027-06-01",
+     "ret": "2027-06-15",
+     "airline": "Hainan Airlines",
+     "stops": 1,
+     "origin": "SVO",
+     "destination": "NRT",
+     "link": "https://www.google.com/travel/flights/booking?tfs=CBwQAhphEgoyMDI3LTA2LTAxIiAKA1NWTxIKMjAyNy0wNi0wMRoDUEVLKgJIVTIENzk4NiIfCgNQRUsSCjIwMjctMDYtMDMaA05SVCoCSFUyAzQzOWoHCAESA1NWT3IHCAESA05SVBphEgoyMDI3LTA2LTE1Ih8KA05SVBIKMjAyNy0wNi0xNRoDUEVLKgJIVTIDNDQwIiAKA1BFSxIKMjAyNy0wNi0xNhoDU1ZPKgJIVTIENzk4NWoHCAESA05SVHIHCAESA1NWT0ABQAFAAUgBcAGCAQsI____________AZgBAQ&curr=RUB&hl=ru&gl=RU",
+     "price_orig": 146610.0,
+     "currency_orig": "RUB",
+     "note": null,
+     "typical_range": null,
+     "via": null,
+     "legs": null,
+     "extra_rub": 0,
+     "quoted_passengers": 3,
+     "total_price_rub": 146610,
+     "days": 14,
+     "airline_sites": [
+      {
+       "name": "Hainan Airlines",
+       "url": "https://www.hainanairlines.com/"
+      }
+     ]
     }
    },
    "median": 69137,
-   "median_points": 5,
+   "median_points": 6,
    "reasons": [],
    "is_deal": false
   },
@@ -270,6 +340,62 @@
     {
      "route_id": "NYC",
      "source": "google_flights",
+     "price_rub": 106035,
+     "depart": "2027-06-01",
+     "ret": "2027-06-15",
+     "airline": "Royal Air Maroc",
+     "stops": 1,
+     "origin": "SVO",
+     "destination": "JFK",
+     "link": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA2LTAxIh8KA1NWTxIKMjAyNy0wNi0wMRoDQ01OKgJBVDIDMjIxIh8KA0NNThIKMjAyNy0wNi0wMRoDSkZLKgJBVDIDMjAwagcIARIDU1ZPcgcIARIDSkZLGmASCjIwMjctMDYtMTUiHwoDSkZLEgoyMDI3LTA2LTE1GgNDTU4qAkFUMgMyMDMiHwoDQ01OEgoyMDI3LTA2LTE1GgNTVk8qAkFUMgMyMjBqBwgBEgNKRktyBwgBEgNTVk9AAUABQAFIAXABggELCP___________wGYAQE&curr=RUB&hl=ru&gl=RU",
+     "price_orig": 318105.0,
+     "currency_orig": "RUB",
+     "note": null,
+     "typical_range": null,
+     "via": null,
+     "legs": null,
+     "extra_rub": 0,
+     "quoted_passengers": 3,
+     "total_price_rub": 318105,
+     "days": 14,
+     "airline_sites": [
+      {
+       "name": "Royal Air Maroc",
+       "url": "https://www.royalairmaroc.com/"
+      }
+     ]
+    },
+    {
+     "route_id": "NYC",
+     "source": "google_flights",
+     "price_rub": 126628,
+     "depart": "2027-06-01",
+     "ret": "2027-06-15",
+     "airline": "Turkish Airlines",
+     "stops": 1,
+     "origin": "VKO",
+     "destination": "JFK",
+     "link": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA2LTAxIh8KA1ZLTxIKMjAyNy0wNi0wMRoDSVNUKgJUSzIDNDE2Ih8KA0lTVBIKMjAyNy0wNi0wMhoDSkZLKgJUSzIDMTExagcIARIDVktPcgcIARIDSkZLGl4SCjIwMjctMDYtMTUiHQoDSkZLEgoyMDI3LTA2LTE1GgNJU1QqAlRLMgE0Ih8KA0lTVBIKMjAyNy0wNi0xNhoDVktPKgJUSzIDNDEzagcIARIDSkZLcgcIARIDVktPQAFAAUABSAFwAYIBCwj___________8BmAEB&curr=RUB&hl=ru&gl=RU",
+     "price_orig": 379884.0,
+     "currency_orig": "RUB",
+     "note": null,
+     "typical_range": null,
+     "via": null,
+     "legs": null,
+     "extra_rub": 0,
+     "quoted_passengers": 3,
+     "total_price_rub": 379884,
+     "days": 14,
+     "airline_sites": [
+      {
+       "name": "Turkish Airlines",
+       "url": "https://www.turkishairlines.com/ru-ru/"
+      }
+     ]
+    },
+    {
+     "route_id": "NYC",
+     "source": "google_flights",
      "price_rub": 126628,
      "depart": "2027-06-07",
      "ret": "2027-06-21",
@@ -294,6 +420,29 @@
        "url": "https://www.turkishairlines.com/ru-ru/"
       }
      ]
+    },
+    {
+     "route_id": "NYC",
+     "source": "google_flights",
+     "price_rub": 130942,
+     "depart": "2027-06-01",
+     "ret": "2027-06-15",
+     "airline": "Etihad Airways",
+     "stops": 1,
+     "origin": "SVO",
+     "destination": "JFK",
+     "link": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpeEgoyMDI3LTA2LTAxIh8KA1NWTxIKMjAyNy0wNi0wMRoDQVVIKgJFWTIDODQ2Ih0KA0FVSBIKMjAyNy0wNi0wMhoDSkZLKgJFWTIBMWoHCAESA1NWT3IHCAESA0pGSxpeEgoyMDI3LTA2LTE1Ih0KA0pGSxIKMjAyNy0wNi0xNRoDQVVIKgJFWTIBMiIfCgNBVUgSCjIwMjctMDYtMTYaA1NWTyoCRVkyAzg0M2oHCAESA0pGS3IHCAESA1NWT0ABQAFAAUgBcAGCAQsI____________AZgBAQ&curr=RUB&hl=ru&gl=RU",
+     "price_orig": 392826.0,
+     "currency_orig": "RUB",
+     "note": null,
+     "typical_range": null,
+     "via": null,
+     "legs": null,
+     "extra_rub": 0,
+     "quoted_passengers": 3,
+     "total_price_rub": 392826,
+     "days": 14,
+     "airline_sites": []
     }
    ],
    "by_source": {
@@ -327,7 +476,7 @@
     }
    },
    "median": 105520,
-   "median_points": 3,
+   "median_points": 4,
    "reasons": [],
    "is_deal": false
   },
@@ -374,12 +523,9 @@
   "google_flights": {
    "ok": true,
    "skipped": null,
-   "offers": 22,
-   "summer": 22,
-   "errors": [
-    "NYC 2027-06-01 → 2027-06-11: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "NZ 2027-06-01 → 2027-06-11: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead."
-   ]
+   "offers": 33,
+   "summer": 33,
+   "errors": []
   },
   "etihad": {
    "ok": false,
