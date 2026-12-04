@@ -1,19 +1,24 @@
 {
- "alerts": {},
- "last_digest": "2026-12-03",
+ "alerts": {
+  "TYO": {
+   "price": 54833,
+   "at": "2026-12-04T06:03:20+00:00"
+  }
+ },
+ "last_digest": "2026-12-04",
  "failing_runs": 0,
  "google_flights": {
   "direct_passengers": 3,
   "direct_last_dates": {
    "TYO": [
-    "2027-06-01",
-    "2027-06-15"
+    "2027-06-10",
+    "2027-06-24"
    ],
    "NYC": [
     "2027-06-10",
     "2027-06-20"
    ]
   },
-  "direct_cursor": 46
+  "direct_cursor": 47
  }
 }
