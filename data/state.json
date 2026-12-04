@@ -1,10 +1,5 @@
 {
- "alerts": {
-  "TYO": {
-   "price": 54833,
-   "at": "2026-12-04T06:03:20+00:00"
-  }
- },
+ "alerts": {},
  "last_digest": "2026-12-04",
  "failing_runs": 0,
  "google_flights": {
@@ -16,9 +11,9 @@
    ],
    "NYC": [
     "2027-06-10",
-    "2027-06-20"
+    "2027-07-01"
    ]
   },
-  "direct_cursor": 47
+  "direct_cursor": 48
  }
 }
