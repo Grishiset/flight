@@ -1,5 +1,5 @@
 {
- "at": "2026-12-03T07:53:45+00:00",
+ "at": "2026-12-04T01:08:40+00:00",
  "window": {
   "start": "2027-06-01",
   "end": "2027-08-31",
@@ -38,9 +38,122 @@
    "route_id": "NYC",
    "name": "Нью-Йорк",
    "threshold": 65800,
-   "best": null,
-   "top": [],
-   "by_source": {},
+   "best": {
+    "route_id": "NYC",
+    "source": "google_flights",
+    "price_rub": 105520,
+    "depart": "2027-06-10",
+    "ret": "2027-06-20",
+    "airline": "Royal Air Maroc",
+    "stops": 1,
+    "origin": "SVO",
+    "destination": "JFK",
+    "link": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA2LTEwIh8KA1NWTxIKMjAyNy0wNi0xMBoDQ01OKgJBVDIDMjIxIh8KA0NNThIKMjAyNy0wNi0xMBoDSkZLKgJBVDIDMjAwagcIARIDU1ZPcgcIARIDSkZLGmASCjIwMjctMDYtMjAiHwoDSkZLEgoyMDI3LTA2LTIwGgNDTU4qAkFUMgMyMDMiHwoDQ01OEgoyMDI3LTA2LTIwGgNTVk8qAkFUMgMyMjBqBwgBEgNKRktyBwgBEgNTVk9AAUABQAFIAXABggELCP___________wGYAQE&curr=RUB&hl=ru&gl=RU",
+    "price_orig": 316560.0,
+    "currency_orig": "RUB",
+    "note": null,
+    "typical_range": null,
+    "via": null,
+    "legs": null,
+    "extra_rub": 0,
+    "quoted_passengers": 3,
+    "total_price_rub": 316560,
+    "days": 10,
+    "airline_sites": [
+     {
+      "name": "Royal Air Maroc",
+      "url": "https://www.royalairmaroc.com/"
+     }
+    ]
+   },
+   "top": [
+    {
+     "route_id": "NYC",
+     "source": "google_flights",
+     "price_rub": 105520,
+     "depart": "2027-06-10",
+     "ret": "2027-06-20",
+     "airline": "Royal Air Maroc",
+     "stops": 1,
+     "origin": "SVO",
+     "destination": "JFK",
+     "link": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA2LTEwIh8KA1NWTxIKMjAyNy0wNi0xMBoDQ01OKgJBVDIDMjIxIh8KA0NNThIKMjAyNy0wNi0xMBoDSkZLKgJBVDIDMjAwagcIARIDU1ZPcgcIARIDSkZLGmASCjIwMjctMDYtMjAiHwoDSkZLEgoyMDI3LTA2LTIwGgNDTU4qAkFUMgMyMDMiHwoDQ01OEgoyMDI3LTA2LTIwGgNTVk8qAkFUMgMyMjBqBwgBEgNKRktyBwgBEgNTVk9AAUABQAFIAXABggELCP___________wGYAQE&curr=RUB&hl=ru&gl=RU",
+     "price_orig": 316560.0,
+     "currency_orig": "RUB",
+     "note": null,
+     "typical_range": null,
+     "via": null,
+     "legs": null,
+     "extra_rub": 0,
+     "quoted_passengers": 3,
+     "total_price_rub": 316560,
+     "days": 10,
+     "airline_sites": [
+      {
+       "name": "Royal Air Maroc",
+       "url": "https://www.royalairmaroc.com/"
+      }
+     ]
+    },
+    {
+     "route_id": "NYC",
+     "source": "google_flights",
+     "price_rub": 128182,
+     "depart": "2027-06-10",
+     "ret": "2027-06-20",
+     "airline": "Turkish Airlines",
+     "stops": 1,
+     "origin": "VKO",
+     "destination": "JFK",
+     "link": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpeEgoyMDI3LTA2LTEwIh8KA1ZLTxIKMjAyNy0wNi0xMBoDSVNUKgJUSzIDNDIyIh0KA0lTVBIKMjAyNy0wNi0xMBoDSkZLKgJUSzIBM2oHCAESA1ZLT3IHCAESA0pGSxpfEgoyMDI3LTA2LTIwIh4KA0pGSxIKMjAyNy0wNi0yMBoDSVNUKgJUSzICMTIiHwoDSVNUEgoyMDI3LTA2LTIwGgNWS08qAlRLMgM0MjFqBwgBEgNKRktyBwgBEgNWS09AAUABQAFIAXABggELCP___________wGYAQE&curr=RUB&hl=ru&gl=RU",
+     "price_orig": 384546.0,
+     "currency_orig": "RUB",
+     "note": null,
+     "typical_range": null,
+     "via": null,
+     "legs": null,
+     "extra_rub": 0,
+     "quoted_passengers": 3,
+     "total_price_rub": 384546,
+     "days": 10,
+     "airline_sites": [
+      {
+       "name": "Turkish Airlines",
+       "url": "https://www.turkishairlines.com/ru-ru/"
+      }
+     ]
+    }
+   ],
+   "by_source": {
+    "google_flights": {
+     "route_id": "NYC",
+     "source": "google_flights",
+     "price_rub": 105520,
+     "depart": "2027-06-10",
+     "ret": "2027-06-20",
+     "airline": "Royal Air Maroc",
+     "stops": 1,
+     "origin": "SVO",
+     "destination": "JFK",
+     "link": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA2LTEwIh8KA1NWTxIKMjAyNy0wNi0xMBoDQ01OKgJBVDIDMjIxIh8KA0NNThIKMjAyNy0wNi0xMBoDSkZLKgJBVDIDMjAwagcIARIDU1ZPcgcIARIDSkZLGmASCjIwMjctMDYtMjAiHwoDSkZLEgoyMDI3LTA2LTIwGgNDTU4qAkFUMgMyMDMiHwoDQ01OEgoyMDI3LTA2LTIwGgNTVk8qAkFUMgMyMjBqBwgBEgNKRktyBwgBEgNTVk9AAUABQAFIAXABggELCP___________wGYAQE&curr=RUB&hl=ru&gl=RU",
+     "price_orig": 316560.0,
+     "currency_orig": "RUB",
+     "note": null,
+     "typical_range": null,
+     "via": null,
+     "legs": null,
+     "extra_rub": 0,
+     "quoted_passengers": 3,
+     "total_price_rub": 316560,
+     "days": 10,
+     "airline_sites": [
+      {
+       "name": "Royal Air Maroc",
+       "url": "https://www.royalairmaroc.com/"
+      }
+     ]
+    }
+   },
    "median": 105520,
    "median_points": 9,
    "reasons": [],
@@ -87,28 +200,23 @@
    "errors": []
   },
   "google_flights": {
-   "ok": false,
+   "ok": true,
    "skipped": null,
-   "offers": 0,
-   "summer": 0,
+   "offers": 10,
+   "summer": 10,
    "errors": [
-    "SEL 2027-07-04 → 2027-07-14: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "SEL 2027-07-28 → 2027-08-11: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "SEL 2027-06-07 → 2027-07-07: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "SEL 2027-07-04 → 2027-07-18: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "SEL 2027-07-28 → 2027-08-18: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "SEL 2027-06-10 → 2027-06-20: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
     "TYO 2027-06-01 → 2027-06-15: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "TYO 2027-07-04 → 2027-07-14: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "TYO 2027-07-28 → 2027-08-11: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "TYO 2027-06-07 → 2027-07-07: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "TYO 2027-07-04 → 2027-07-18: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "TYO 2027-07-28 → 2027-08-18: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "TYO 2027-06-10 → 2027-06-20: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
     "NYC 2027-06-04 → 2027-06-18: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "NYC 2027-07-04 → 2027-07-14: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "NYC 2027-07-28 → 2027-08-11: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "NYC 2027-06-07 → 2027-07-07: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "LAX 2027-07-04 → 2027-07-14: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "LAX 2027-07-28 → 2027-08-11: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "LAX 2027-06-07 → 2027-07-07: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "NZ 2027-07-04 → 2027-07-14: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "NZ 2027-07-28 → 2027-08-11: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "NZ 2027-06-07 → 2027-07-07: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead."
+    "NYC 2027-07-04 → 2027-07-18: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "NYC 2027-07-28 → 2027-08-18: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "NZ 2027-07-04 → 2027-07-18: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "NZ 2027-07-28 → 2027-08-18: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead."
    ]
   },
   "etihad": {

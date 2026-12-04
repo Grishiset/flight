@@ -1,7 +1,7 @@
 {
  "alerts": {},
  "last_digest": "2026-12-03",
- "failing_runs": 6,
+ "failing_runs": 0,
  "google_flights": {
   "direct_passengers": 3,
   "direct_last_dates": {
@@ -10,10 +10,10 @@
     "2027-06-15"
    ],
    "NYC": [
-    "2027-06-04",
-    "2027-06-18"
+    "2027-06-10",
+    "2027-06-20"
    ]
   },
-  "direct_cursor": 45
+  "direct_cursor": 46
  }
 }
