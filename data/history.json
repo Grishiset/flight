@@ -5406,5 +5406,67 @@
     "skipped": "источник не проверяет наличие мест на всю группу"
    }
   }
+ },
+ {
+  "at": "2026-12-06T06:00:49+00:00",
+  "passengers": 3,
+  "routes": {
+   "SEL": {
+    "best": null,
+    "src": null,
+    "by_source": {}
+   },
+   "TYO": {
+    "best": 71516,
+    "src": "google_flights",
+    "by_source": {
+     "google_flights": 71516
+    }
+   },
+   "NYC": {
+    "best": 106066,
+    "src": "google_flights",
+    "by_source": {
+     "google_flights": 106066
+    }
+   },
+   "LAX": {
+    "best": null,
+    "src": null,
+    "by_source": {}
+   },
+   "NZ": {
+    "best": null,
+    "src": null,
+    "by_source": {}
+   }
+  },
+  "sources": {
+   "travelpayouts": {
+    "ok": false,
+    "offers": 0,
+    "skipped": "источник не проверяет наличие мест на всю группу"
+   },
+   "self_transfer": {
+    "ok": false,
+    "offers": 0,
+    "skipped": "источник не проверяет наличие мест на всю группу"
+   },
+   "google_flights": {
+    "ok": true,
+    "offers": 16,
+    "skipped": null
+   },
+   "etihad": {
+    "ok": false,
+    "offers": 0,
+    "skipped": "выключен в config.yaml"
+   },
+   "samokatus": {
+    "ok": false,
+    "offers": 0,
+    "skipped": "источник не проверяет наличие мест на всю группу"
+   }
+  }
  }
 ]
