@@ -1,5 +1,5 @@
 {
- "at": "2026-12-07T17:51:38+00:00",
+ "at": "2026-12-07T19:59:38+00:00",
  "window": {
   "start": "2027-06-01",
   "end": "2027-08-31",
@@ -221,8 +221,8 @@
      ]
     }
    },
-   "median": 57941,
-   "median_points": 18,
+   "median": 61050,
+   "median_points": 19,
    "reasons": [],
    "is_deal": false
   },
@@ -403,7 +403,7 @@
     }
    },
    "median": 105520,
-   "median_points": 19,
+   "median_points": 20,
    "reasons": [],
    "is_deal": false
   },
@@ -453,7 +453,14 @@
    "offers": 18,
    "summer": 18,
    "errors": [
-    "TYO 2027-06-22 → 2027-07-22: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead."
+    "SEL 2027-07-19 → 2027-08-02: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "TYO 2027-06-25 → 2027-07-05: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "NYC 2027-07-19 → 2027-08-02: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "NYC 2027-08-21 → 2027-08-31: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "NYC 2027-06-25 → 2027-07-05: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "NZ 2027-07-19 → 2027-08-02: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "NZ 2027-08-21 → 2027-08-31: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "NZ 2027-06-25 → 2027-07-05: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead."
    ]
   },
   "etihad": {
