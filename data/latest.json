@@ -1,5 +1,5 @@
 {
- "at": "2026-12-09T01:52:59+00:00",
+ "at": "2026-12-09T06:04:16+00:00",
  "window": {
   "start": "2027-06-01",
   "end": "2027-08-31",
@@ -92,17 +92,13 @@
    "offers": 0,
    "summer": 0,
    "errors": [
-    "SEL 2027-07-22 → 2027-08-21: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "SEL 2027-06-04 → 2027-06-18: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "SEL 2027-06-28 → 2027-07-19: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "SEL 2027-06-04 → 2027-06-25: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "SEL 2027-06-28 → 2027-07-28: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
     "TYO 2027-06-01 → 2027-06-15: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "TYO 2027-07-22 → 2027-08-21: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "TYO 2027-06-04 → 2027-06-18: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "TYO 2027-07-25 → 2027-08-04: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
     "NYC 2027-06-28 → 2027-07-12: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "NYC 2027-06-04 → 2027-06-18: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "NYC 2027-06-28 → 2027-07-19: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "LAX 2027-06-04 → 2027-06-18: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "NZ 2027-06-28 → 2027-07-19: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead."
+    "NYC 2027-06-04 → 2027-06-25: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "NYC 2027-06-28 → 2027-07-28: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead."
    ]
   },
   "etihad": {
@@ -120,5 +116,7 @@
    "errors": []
   }
  },
- "sent": []
+ "sent": [
+  "digest"
+ ]
 }
