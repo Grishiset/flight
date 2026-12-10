@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T08:52:07+00:00",
+ "at": "2026-12-10T21:36:11+00:00",
  "window": {
   "start": "2027-06-01",
   "end": "2027-08-31",
@@ -198,7 +198,7 @@
     }
    },
    "median": 54833,
-   "median_points": 23,
+   "median_points": 24,
    "reasons": [],
    "is_deal": false
   },
@@ -210,13 +210,13 @@
     "route_id": "NYC",
     "source": "google_flights",
     "price_rub": 105593,
-    "depart": "2027-06-07",
-    "ret": "2027-06-21",
+    "depart": "2027-06-10",
+    "ret": "2027-06-20",
     "airline": "Royal Air Maroc",
     "stops": 1,
     "origin": "SVO",
     "destination": "JFK",
-    "link": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA2LTA3Ih8KA1NWTxIKMjAyNy0wNi0wNxoDQ01OKgJBVDIDMjIxIh8KA0NNThIKMjAyNy0wNi0wNxoDSkZLKgJBVDIDMjAwagcIARIDU1ZPcgcIARIDSkZLGmASCjIwMjctMDYtMjEiHwoDSkZLEgoyMDI3LTA2LTIxGgNDTU4qAkFUMgMyMDMiHwoDQ01OEgoyMDI3LTA2LTIxGgNTVk8qAkFUMgMyMjBqBwgBEgNKRktyBwgBEgNTVk9AAUABQAFIAXABggELCP___________wGYAQE&curr=RUB&hl=ru&gl=RU",
+    "link": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA2LTEwIh8KA1NWTxIKMjAyNy0wNi0xMBoDQ01OKgJBVDIDMjIxIh8KA0NNThIKMjAyNy0wNi0xMBoDSkZLKgJBVDIDMjAwagcIARIDU1ZPcgcIARIDSkZLGmASCjIwMjctMDYtMjAiHwoDSkZLEgoyMDI3LTA2LTIwGgNDTU4qAkFUMgMyMDMiHwoDQ01OEgoyMDI3LTA2LTIwGgNTVk8qAkFUMgMyMjBqBwgBEgNKRktyBwgBEgNTVk9AAUABQAFIAXABggELCP___________wGYAQE&curr=RUB&hl=ru&gl=RU",
     "price_orig": 316779.0,
     "currency_orig": "RUB",
     "note": null,
@@ -226,7 +226,7 @@
     "extra_rub": 0,
     "quoted_passengers": 3,
     "total_price_rub": 316779,
-    "days": 14,
+    "days": 10,
     "airline_sites": [
      {
       "name": "Royal Air Maroc",
@@ -239,13 +239,13 @@
      "route_id": "NYC",
      "source": "google_flights",
      "price_rub": 105593,
-     "depart": "2027-06-07",
-     "ret": "2027-06-21",
+     "depart": "2027-06-10",
+     "ret": "2027-06-20",
      "airline": "Royal Air Maroc",
      "stops": 1,
      "origin": "SVO",
      "destination": "JFK",
-     "link": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA2LTA3Ih8KA1NWTxIKMjAyNy0wNi0wNxoDQ01OKgJBVDIDMjIxIh8KA0NNThIKMjAyNy0wNi0wNxoDSkZLKgJBVDIDMjAwagcIARIDU1ZPcgcIARIDSkZLGmASCjIwMjctMDYtMjEiHwoDSkZLEgoyMDI3LTA2LTIxGgNDTU4qAkFUMgMyMDMiHwoDQ01OEgoyMDI3LTA2LTIxGgNTVk8qAkFUMgMyMjBqBwgBEgNKRktyBwgBEgNTVk9AAUABQAFIAXABggELCP___________wGYAQE&curr=RUB&hl=ru&gl=RU",
+     "link": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA2LTEwIh8KA1NWTxIKMjAyNy0wNi0xMBoDQ01OKgJBVDIDMjIxIh8KA0NNThIKMjAyNy0wNi0xMBoDSkZLKgJBVDIDMjAwagcIARIDU1ZPcgcIARIDSkZLGmASCjIwMjctMDYtMjAiHwoDSkZLEgoyMDI3LTA2LTIwGgNDTU4qAkFUMgMyMDMiHwoDQ01OEgoyMDI3LTA2LTIwGgNTVk8qAkFUMgMyMjBqBwgBEgNKRktyBwgBEgNTVk9AAUABQAFIAXABggELCP___________wGYAQE&curr=RUB&hl=ru&gl=RU",
      "price_orig": 316779.0,
      "currency_orig": "RUB",
      "note": null,
@@ -255,7 +255,7 @@
      "extra_rub": 0,
      "quoted_passengers": 3,
      "total_price_rub": 316779,
-     "days": 14,
+     "days": 10,
      "airline_sites": [
       {
        "name": "Royal Air Maroc",
@@ -266,15 +266,15 @@
     {
      "route_id": "NYC",
      "source": "google_flights",
-     "price_rub": 126690,
-     "depart": "2027-06-07",
-     "ret": "2027-06-21",
+     "price_rub": 128308,
+     "depart": "2027-06-10",
+     "ret": "2027-06-20",
      "airline": "Turkish Airlines",
      "stops": 1,
      "origin": "VKO",
      "destination": "JFK",
-     "link": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpeEgoyMDI3LTA2LTA3Ih8KA1ZLTxIKMjAyNy0wNi0wNxoDSVNUKgJUSzIDNDIyIh0KA0lTVBIKMjAyNy0wNi0wNxoDSkZLKgJUSzIBM2oHCAESA1ZLT3IHCAESA0pGSxpfEgoyMDI3LTA2LTIxIh4KA0pGSxIKMjAyNy0wNi0yMRoDSVNUKgJUSzICMTIiHwoDSVNUEgoyMDI3LTA2LTIxGgNWS08qAlRLMgM0MDlqBwgBEgNKRktyBwgBEgNWS09AAUABQAFIAXABggELCP___________wGYAQE&curr=RUB&hl=ru&gl=RU",
-     "price_orig": 380070.0,
+     "link": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpeEgoyMDI3LTA2LTEwIh8KA1ZLTxIKMjAyNy0wNi0xMBoDSVNUKgJUSzIDNDIyIh0KA0lTVBIKMjAyNy0wNi0xMBoDSkZLKgJUSzIBM2oHCAESA1ZLT3IHCAESA0pGSxpeEgoyMDI3LTA2LTIwIh0KA0pGSxIKMjAyNy0wNi0yMBoDSVNUKgJUSzIBNCIfCgNJU1QSCjIwMjctMDYtMjEaA1ZLTyoCVEsyAzQxM2oHCAESA0pGS3IHCAESA1ZLT0ABQAFAAUgBcAGCAQsI____________AZgBAQ&curr=RUB&hl=ru&gl=RU",
+     "price_orig": 384924.0,
      "currency_orig": "RUB",
      "note": null,
      "typical_range": null,
@@ -282,8 +282,8 @@
      "legs": null,
      "extra_rub": 0,
      "quoted_passengers": 3,
-     "total_price_rub": 380070,
-     "days": 14,
+     "total_price_rub": 384924,
+     "days": 10,
      "airline_sites": [
       {
        "name": "Turkish Airlines",
@@ -294,15 +294,15 @@
     {
      "route_id": "NYC",
      "source": "google_flights",
-     "price_rub": 133784,
-     "depart": "2027-06-07",
-     "ret": "2027-06-21",
+     "price_rub": 136574,
+     "depart": "2027-06-10",
+     "ret": "2027-06-20",
      "airline": "Qatar Airways",
      "stops": 1,
      "origin": "SVO",
      "destination": "JFK",
-     "link": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA2LTA3Ih8KA1NWTxIKMjAyNy0wNi0wNxoDRE9IKgJRUjIDMzQwIh8KA0RPSBIKMjAyNy0wNi0wOBoDSkZLKgJRUjIDNzAzagcIARIDU1ZPcgcIARIDSkZLGmASCjIwMjctMDYtMjEiHwoDSkZLEgoyMDI3LTA2LTIxGgNET0gqAlFSMgM3MDQiHwoDRE9IEgoyMDI3LTA2LTIyGgNTVk8qAlFSMgMzMzlqBwgBEgNKRktyBwgBEgNTVk9AAUABQAFIAXABggELCP___________wGYAQE&curr=RUB&hl=ru&gl=RU",
-     "price_orig": 401352.0,
+     "link": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA2LTEwIh8KA1NWTxIKMjAyNy0wNi0xMBoDRE9IKgJRUjIDMzQwIh8KA0RPSBIKMjAyNy0wNi0xMRoDSkZLKgJRUjIDNzAzagcIARIDU1ZPcgcIARIDSkZLGmASCjIwMjctMDYtMjAiHwoDSkZLEgoyMDI3LTA2LTIwGgNET0gqAlFSMgM3MDQiHwoDRE9IEgoyMDI3LTA2LTIxGgNTVk8qAlFSMgMzMzlqBwgBEgNKRktyBwgBEgNTVk9AAUABQAFIAXABggELCP___________wGYAQE&curr=RUB&hl=ru&gl=RU",
+     "price_orig": 409722.0,
      "currency_orig": "RUB",
      "note": null,
      "typical_range": null,
@@ -310,8 +310,8 @@
      "legs": null,
      "extra_rub": 0,
      "quoted_passengers": 3,
-     "total_price_rub": 401352,
-     "days": 14,
+     "total_price_rub": 409722,
+     "days": 10,
      "airline_sites": [
       {
        "name": "Qatar Airways",
@@ -325,13 +325,13 @@
      "route_id": "NYC",
      "source": "google_flights",
      "price_rub": 105593,
-     "depart": "2027-06-07",
-     "ret": "2027-06-21",
+     "depart": "2027-06-10",
+     "ret": "2027-06-20",
      "airline": "Royal Air Maroc",
      "stops": 1,
      "origin": "SVO",
      "destination": "JFK",
-     "link": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA2LTA3Ih8KA1NWTxIKMjAyNy0wNi0wNxoDQ01OKgJBVDIDMjIxIh8KA0NNThIKMjAyNy0wNi0wNxoDSkZLKgJBVDIDMjAwagcIARIDU1ZPcgcIARIDSkZLGmASCjIwMjctMDYtMjEiHwoDSkZLEgoyMDI3LTA2LTIxGgNDTU4qAkFUMgMyMDMiHwoDQ01OEgoyMDI3LTA2LTIxGgNTVk8qAkFUMgMyMjBqBwgBEgNKRktyBwgBEgNTVk9AAUABQAFIAXABggELCP___________wGYAQE&curr=RUB&hl=ru&gl=RU",
+     "link": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpgEgoyMDI3LTA2LTEwIh8KA1NWTxIKMjAyNy0wNi0xMBoDQ01OKgJBVDIDMjIxIh8KA0NNThIKMjAyNy0wNi0xMBoDSkZLKgJBVDIDMjAwagcIARIDU1ZPcgcIARIDSkZLGmASCjIwMjctMDYtMjAiHwoDSkZLEgoyMDI3LTA2LTIwGgNDTU4qAkFUMgMyMDMiHwoDQ01OEgoyMDI3LTA2LTIwGgNTVk8qAkFUMgMyMjBqBwgBEgNKRktyBwgBEgNTVk9AAUABQAFIAXABggELCP___________wGYAQE&curr=RUB&hl=ru&gl=RU",
      "price_orig": 316779.0,
      "currency_orig": "RUB",
      "note": null,
@@ -341,7 +341,7 @@
      "extra_rub": 0,
      "quoted_passengers": 3,
      "total_price_rub": 316779,
-     "days": 14,
+     "days": 10,
      "airline_sites": [
       {
        "name": "Royal Air Maroc",
@@ -351,7 +351,7 @@
     }
    },
    "median": 105520,
-   "median_points": 26,
+   "median_points": 27,
    "reasons": [],
    "is_deal": false
   },
@@ -398,9 +398,15 @@
   "google_flights": {
    "ok": true,
    "skipped": null,
-   "offers": 14,
-   "summer": 14,
-   "errors": []
+   "offers": 15,
+   "summer": 15,
+   "errors": [
+    "SEL 2027-07-28 → 2027-08-18: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "SEL 2027-06-10 → 2027-06-20: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "TYO 2027-06-10 → 2027-06-20: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "NYC 2027-06-07 → 2027-06-21: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "NZ 2027-07-28 → 2027-08-18: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead."
+   ]
   },
   "etihad": {
    "ok": false,
