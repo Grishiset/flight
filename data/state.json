@@ -1,7 +1,7 @@
 {
  "alerts": {},
  "last_digest": "2026-12-14",
- "failing_runs": 13,
+ "failing_runs": 14,
  "google_flights": {
   "direct_passengers": 3,
   "direct_last_dates": {},
