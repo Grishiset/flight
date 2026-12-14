@@ -321,3 +321,45 @@ def test_party_config_and_alert(tmp_path):
     path.write_text(yaml.safe_dump(raw))
     legacy = load_config(path)
     assert legacy.passengers == 3 and legacy.party_label == "3 взрослых"
+
+
+def test_aviasales_reference_for_group(tmp_path, monkeypatch):
+    import httpx
+    from tracker.app import collect
+    from tracker.fx import Rates
+    from tracker.providers.base import Context
+
+    cfg = load_config()
+    calls = []
+
+    def handler(request):
+        params = request.url.params
+        calls.append(params["destination"])
+        assert params["departure_at"] == "2027-07-17" and params["return_at"] == "2027-08-07"
+        assert params["one_way"] == "false"
+        assert request.headers["X-Access-Token"] == "test"
+        item = {"departure_at": "2027-07-17", "return_at": "2027-08-07", "airline": "CA", "price": 37000}
+        data = [item, dict(item, price=35000), dict(item, price=12000, return_at="2027-08-06")]
+        return httpx.Response(200, json={"data": data if params["destination"] == "SEL" else []})
+
+    rates = Rates({}, "test")
+    with httpx.Client(transport=httpx.MockTransport(handler)) as http:
+        results = collect(Context(cfg, http, rates, {}, env={"TRAVELPAYOUTS_TOKEN": "test"}), ["travelpayouts"])
+    assert "SEL" in calls and "ZQN" in calls and not results[0].errors
+    monkeypatch.setattr("tracker.app.load_rates", lambda http, fb: rates)
+    sent = []
+    monkeypatch.setattr("tracker.notify.Telegram.send", lambda self, text: sent.append(text) or True)
+    store = Store(tmp_path / "data")
+    latest = run(cfg, store, tmp_path / "site", now=NOW, use_browser=False, results=results, env={})
+    assert latest["sent"] == ["digest"]
+    sel, tyo = latest["routes"][:2]
+    assert sel["aviasales_reference"]["price_rub"] == 35000
+    assert sel["aviasales_url"] == "https://www.aviasales.ru/search/MOW1707SEL07083"
+    assert tyo["aviasales_reference"] is None and tyo["aviasales_url"].endswith("MOW1707TYO07083")
+    assert sel["best"] is None and not sel["top"] and not sel["is_deal"]
+    assert store.history()[-1]["routes"]["SEL"]["best"] is None
+    assert "35\u202f000\u00a0₽ за одного" in sent[0] and "105\u202f000" not in sent[0]
+    assert "12\u202f000" not in sent[0] and "Air China" in sent[0]
+    assert sel["aviasales_url"] in sent[0]
+    site = json.loads((tmp_path / "site/data.json").read_text())
+    assert site["latest"]["routes"][0] == sel

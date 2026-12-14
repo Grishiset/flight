@@ -160,6 +160,8 @@ def digest_message(sts: list[RouteStatus], sources: dict, site_url: str | None =
              + ("\n⚠️ Поиск на всю группу. Наличие и цена могут измениться до оплаты" if n > 1 else "")]
     if cfg and cfg.children_12_plus:
         lines.append("Google Flights учитывает пассажиров от 12 лет как взрослых.")
+    if any(st.aviasales_reference for st in sts):
+        lines.append("Aviasales показывает кэш за одного. Наличие мест на всю группу нужно проверить.")
     lines.append('<a href="https://www.google.com/travel/flights?hl=ru&amp;curr=RUB">Открыть Google Flights</a>')
     for st in sts:
         lines.append("")
@@ -173,11 +175,21 @@ def digest_message(sts: list[RouteStatus], sources: dict, site_url: str | None =
             links = buy_links(b, n)
             if links:
                 lines.append("   " + links)
+        elif st.aviasales_reference:
+            lines.append(f"▫️ <b>{html.escape(st.name)}</b> · цена на {n} чел. не подтверждена")
         else:
             lines.append(f"▫️ <b>{html.escape(st.name)}</b>: нет свежей цены на всю группу (порог {fmt_rub(st.threshold)} с человека)")
-            if cfg and (search := manual_search(cfg, st.route_id, now.date())):
-                dep, ret, url = search
-                lines.append(f'<a href="{html.escape(url, quote=True)}">Поиск на {n} чел. · {fmt_date(dep)} → {fmt_date(ret)}</a>')
+        if ref := st.aviasales_reference:
+            lines.append(f"   Aviasales · <b>{fmt_rub(ref.price_rub)} за одного</b> (кэш)")
+            lines.append(f"   {offer_line(ref)}")
+        checks = []
+        if st.aviasales_url:
+            checks.append(f'<a href="{html.escape(st.aviasales_url, quote=True)}">Aviasales на {n} чел.</a>')
+        if not st.best and cfg and (search := manual_search(cfg, st.route_id, now.date())):
+            dep, ret, url = search
+            checks.append(f'<a href="{html.escape(url, quote=True)}">Поиск на {n} чел. · {fmt_date(dep)} → {fmt_date(ret)}</a>')
+        if checks:
+            lines.append("   " + " · ".join(checks))
         # по каждому источнику
         if st.by_source:
             parts = []
@@ -200,7 +212,7 @@ def digest_message(sts: list[RouteStatus], sources: dict, site_url: str | None =
                 lines.append("   С человека: " + ", ".join(bits))
     bad = [SOURCE_TITLES.get(k, k) for k, v in sources.items() if not v.get("skipped") and not v.get("ok")]
     skipped = [f"{SOURCE_TITLES.get(k, k)} ({v['skipped']})" for k, v in sources.items() if v.get("skipped")]
-    ok = [f"{SOURCE_TITLES.get(k, k)}: {v.get('summer', 0)} летних" for k, v in sources.items()
+    ok = [f"{SOURCE_TITLES.get(k, k)}: {v.get('summer', 0)} на нужные даты" for k, v in sources.items()
           if v.get("ok") and not v.get("skipped")]
     lines.append("")
     if ok:
