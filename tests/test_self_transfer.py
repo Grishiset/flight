@@ -85,6 +85,7 @@ def test_alert_shows_legs_and_direct_comparison():
 
     from tracker.analyze import evaluate
     cfg = load_config("config.yaml")
+    cfg.window = W
     st_offer = combine("NYC", "Ташкент", OUT1, OUT2, BACK2, BACK1, W, Rules())[0]
     direct = Offer("NYC", "travelpayouts", 80000, date(2027, 7, 1), date(2027, 7, 15), airline="Turkish Airlines")
     sts = evaluate(cfg, [st_offer, direct], [], datetime(2026, 11, 17, tzinfo=timezone.utc))
@@ -117,6 +118,7 @@ def test_provider_uses_cache_and_combines():
         return httpx.Response(200, json={"success": True, "data": data})
 
     cfg = load_config("config.yaml")
+    cfg.window = W
     cfg.sources["self_transfer"]["hubs"] = [{"code": "TAS", "name": "Ташкент"}]
     cfg.sources["self_transfer"]["pause_seconds"] = 0
     ctx = Context(cfg=cfg, http=httpx.Client(transport=httpx.MockTransport(handler)),

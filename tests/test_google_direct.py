@@ -14,6 +14,7 @@ def test_direct_prices_full_round_trip_without_key(monkeypatch):
     cfg = load_config("config.yaml")
     cfg.window.start = date.today() + timedelta(days=30)
     cfg.window.end = cfg.window.start + timedelta(days=90)
+    cfg.sources["google_flights"]["dates_per_route"] = 3
     ctx = Context(cfg, None, Rates({"USD": 90}, "test"), {}, env={})
     seen = []
 
@@ -74,3 +75,26 @@ def test_serpapi_prices_only_after_selecting_return():
     assert len(calls) == 2 and calls[1]["departure_token"] == "outbound"
     assert [o.total_price_rub for o in res.offers] == [180001]
     assert [o.quoted_passengers for o in res.offers] == [3]
+
+
+def test_fixed_dates_ignore_previous_searches(monkeypatch):
+    cfg = load_config("config.yaml")
+    dep = date.today() + timedelta(days=30)
+    ret = dep + timedelta(days=21)
+    cfg.window.start, cfg.window.end = dep, ret
+    cfg.window.min_days = cfg.window.max_days = 21
+    cfg.sources["google_flights"]["trip_days"] = [21]
+    old = [dep.isoformat(), (dep + timedelta(days=14)).isoformat()]
+    state = {"google_flights": {"direct_passengers": cfg.passengers, "direct_cursor": 94,
+                                "direct_last_dates": {r.id: old for r in cfg.routes}}}
+    ctx = Context(cfg, None, Rates({}, "test"), state, env={})
+    calls = []
+
+    def search(self, route_id, outbound, inbound):
+        calls.append((route_id, outbound, inbound))
+        return []
+
+    monkeypatch.setattr("tracker.providers.google_direct.GoogleDirect.offers", search)
+    res = GoogleFlightsProvider(ctx).run()
+    assert not res.errors
+    assert calls == [(r.id, dep, ret) for r in cfg.routes]
