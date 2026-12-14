@@ -20,7 +20,8 @@ def test_direct_prices_full_round_trip_without_key(monkeypatch):
 
     def search(self, filters, **options):
         assert filters.trip_type == TripType.ROUND_TRIP
-        assert filters.passenger_info.adults == 3 and options["currency"] == "RUB"
+        assert options["currency"] == "RUB"
+        assert (filters.passenger_info.adults, filters.passenger_info.children) == (3, 0)
         first, second = filters.flight_segments
         assert first.departure_airport == second.arrival_airport
         assert first.arrival_airport == second.departure_airport
@@ -32,7 +33,7 @@ def test_direct_prices_full_round_trip_without_key(monkeypatch):
         return [outbound, (outbound, unavailable), (outbound, inbound)]
 
     def booking_url(self, pair, *, passenger_info, **locale):
-        assert passenger_info.adults == 3
+        assert (passenger_info.adults, passenger_info.children) == (3, 0)
         return "https://www.google.com/travel/flights/booking?tfs=test"
 
     monkeypatch.setattr("fli.search.SearchFlights.search", search)
@@ -98,3 +99,22 @@ def test_fixed_dates_ignore_previous_searches(monkeypatch):
     res = GoogleFlightsProvider(ctx).run()
     assert not res.errors
     assert calls == [(r.id, dep, ret) for r in cfg.routes]
+
+
+def test_family_search_links_include_three_adult_category_seats():
+    from base64 import urlsafe_b64decode
+    from urllib.parse import parse_qs, urlsplit
+
+    from tracker.providers.google_direct import manual_search
+
+    cfg = load_config()
+    cfg.window.start = date.today() + timedelta(days=30)
+    cfg.window.end = cfg.window.start + timedelta(days=21)
+    for route in cfg.routes:
+        dep, ret, url = manual_search(cfg, route.id, date.today())
+        token = parse_qs(urlsplit(url).query)["tfs"][0]
+        payload = urlsafe_b64decode(token + "===")
+        assert dep.isoformat().encode() in payload and ret.isoformat().encode() in payload
+        assert all(code.encode() in payload for code in route.airports)
+        # Поле 8 Google Flights — по одному коду 1 на пассажира от 12 лет.
+        assert b"@\x01@\x01@\x01H" in payload

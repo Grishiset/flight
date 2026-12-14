@@ -15,6 +15,7 @@ from .models import Offer, SourceResult
 from .notify import Telegram, alert_message, digest_message
 from .providers import ALL_PROVIDERS
 from .providers.base import Context
+from .providers.google_direct import manual_search
 from .site import build_site
 from .store import Store
 
@@ -115,7 +116,7 @@ def run(
     # 1. Выгодные цены
     to_alert = pick_alerts(statuses, state, cfg, now)
     if to_alert:
-        tg.send(alert_message(to_alert, site_url, passengers=cfg.passengers))
+        tg.send(alert_message(to_alert, site_url, passengers=cfg.passengers, party_label=cfg.party_label))
         sent.append("alert:" + ",".join(s.route_id for s in to_alert))
 
     # 2. Отчёт — в первую проверку после digest_time_msk в подходящий день (по Москве),
@@ -167,12 +168,16 @@ def run(
             "max_days": cfg.window.max_days,
         },
         "origin": cfg.origin_name,
+        "party_label": cfg.party_label,
         "passengers": cfg.passengers,
         "rates_source": rates.source,
         "routes": [s.to_dict() for s in statuses],
         "sources": srcs,
         "sent": sent,
     }
+    for route in latest["routes"]:
+        if not route["best"] and (search := manual_search(cfg, route["route_id"], msk_day)):
+            route["search_url"] = search[2]
     if not dry_run:
         store.save_history(history)
         store.save_state(state)

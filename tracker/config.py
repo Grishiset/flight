@@ -45,7 +45,21 @@ class Config:
     alerts: dict
     sources: dict
     fallback_rates: dict
-    passengers: int = 1
+    adults: int = 1
+    children_12_plus: int = 0
+
+    @property
+    def passengers(self) -> int:
+        # Категория «Дети» в Google Flights охватывает только возраст 2–11 лет.
+        return self.adults + self.children_12_plus
+
+    @property
+    def party_label(self) -> str:
+        adults = "1 взрослый" if self.adults == 1 else f"{self.adults} взрослых"
+        if not self.children_12_plus:
+            return adults
+        kids = "1 ребёнок" if self.children_12_plus == 1 else f"{self.children_12_plus} детей"
+        return f"{adults} и {kids} (12+)"
 
     def route(self, route_id: str) -> Route:
         for r in self.routes:
@@ -89,6 +103,15 @@ def load_config(path: str | Path = "config.yaml") -> Config:
     if len(ids) != len(set(ids)):
         raise ValueError("id направлений должны быть уникальны")
     o = raw["origin"]
+    party = raw.get("passengers", 1)
+    if not isinstance(party, dict):  # Старый формат — только взрослые.
+        party = {"adults": party}
+    if set(party) - {"adults", "children_12_plus"}:
+        raise ValueError("В passengers разрешены только adults и children_12_plus")
+    adults, kids = party.get("adults"), party.get("children_12_plus", 0)
+    if (type(adults) is not int or type(kids) is not int
+            or adults < 1 or kids < 0 or adults + kids > 9):
+        raise ValueError("Укажи от 1 до 9 пассажиров, включая хотя бы одного взрослого")
     return Config(
         origin_name=o.get("name", o["city"]),
         origin_city=o["city"],
@@ -99,5 +122,6 @@ def load_config(path: str | Path = "config.yaml") -> Config:
         alerts=raw.get("alerts") or {},
         sources=raw.get("sources") or {},
         fallback_rates=raw.get("fallback_rates") or {},
-        passengers=max(1, int(raw.get("passengers") or 1)),
+        adults=adults,
+        children_12_plus=kids,
     )

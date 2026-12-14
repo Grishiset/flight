@@ -12,6 +12,7 @@ from .config import Config
 from .airlines import airline_links, google_flights_url
 from .analyze import RouteStatus, fmt_rub
 from .models import Offer
+from .providers.google_direct import manual_search
 
 log = logging.getLogger(__name__)
 
@@ -92,7 +93,8 @@ def price_text(o: Offer, passengers: int) -> str:
     return f"{fmt_rub(group_price(o, passengers))} на {who} ({fmt_rub(per_person)} с человека)"
 
 
-def alert_message(sts: list[RouteStatus], site_url: str | None = None, passengers: int = 1) -> str:
+def alert_message(sts: list[RouteStatus], site_url: str | None = None,
+                  passengers: int = 1, party_label: str | None = None) -> str:
     blocks = []
     for st in sts:
         o = st.best
@@ -116,7 +118,8 @@ def alert_message(sts: list[RouteStatus], site_url: str | None = None, passenger
         if links:
             lines.append("Проверить и купить: " + links)
         if passengers > 1:
-            lines.append(f"⚠️ Поиск на {passengers} пассажиров. Наличие и цена могут измениться до оплаты.")
+            party = party_label or f"{passengers} пассажиров"
+            lines.append(f"⚠️ {party}. Наличие и цена могут измениться до оплаты.")
         blocks.append("\n".join(lines))
     text = "\n\n".join(blocks)
     if site_url:
@@ -150,11 +153,13 @@ def digest_message(sts: list[RouteStatus], sources: dict, site_url: str | None =
     """Отчёт: по каждому направлению — лучшая цена, лучшие варианты по каждому источнику,
     изменение за сутки и минимум за неделю."""
     now = now or datetime.now().astimezone()
-    n = max(1, passengers)
-    who = "1 взрослого" if n == 1 else f"{n} взрослых"
+    n = cfg.passengers if cfg else max(1, passengers)
+    who = cfg.party_label if cfg else ("1 взрослый" if n == 1 else f"{n} взрослых")
     lines = [f"🗓 <b>Отчёт по летним билетам</b> · {fmt_date(now.date())}\n"
-             f"Туда-обратно на {who}; в скобках — цена с человека"
+             f"Туда и обратно · {who}\nВ скобках — средняя цена на человека"
              + ("\n⚠️ Поиск на всю группу. Наличие и цена могут измениться до оплаты" if n > 1 else "")]
+    if cfg and cfg.children_12_plus:
+        lines.append("Google Flights учитывает пассажиров от 12 лет как взрослых.")
     lines.append('<a href="https://www.google.com/travel/flights?hl=ru&amp;curr=RUB">Открыть Google Flights</a>')
     for st in sts:
         lines.append("")
@@ -170,12 +175,9 @@ def digest_message(sts: list[RouteStatus], sources: dict, site_url: str | None =
                 lines.append("   " + links)
         else:
             lines.append(f"▫️ <b>{html.escape(st.name)}</b>: нет свежей цены на всю группу (порог {fmt_rub(st.threshold)} с человека)")
-            if cfg:
-                dep = max(cfg.window.start, now.date())
-                ret = dep + timedelta(days=cfg.window.min_days)
-                if cfg.window.contains(dep, ret):
-                    url = google_flights_url(cfg.origin_city, cfg.route(st.route_id).city, dep, ret, n)
-                    lines.append(f'<a href="{html.escape(url, quote=True)}">Поиск на {n} чел. · {fmt_date(dep)} → {fmt_date(ret)}</a>')
+            if cfg and (search := manual_search(cfg, st.route_id, now.date())):
+                dep, ret, url = search
+                lines.append(f'<a href="{html.escape(url, quote=True)}">Поиск на {n} чел. · {fmt_date(dep)} → {fmt_date(ret)}</a>')
         # по каждому источнику
         if st.by_source:
             parts = []
