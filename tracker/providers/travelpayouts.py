@@ -42,6 +42,11 @@ def aviasales_link(link: str | None, passengers: int = 1) -> str | None:
     return _SEARCH_RE.sub(lambda m: m.group(1) + str(min(9, max(1, passengers))), link, count=1)
 
 
+def search_url(origin: str, dest: str, dep: date, ret: date, passengers: int) -> str:
+    """Чистая ссылка без привязки к сохранённому тарифу на одного."""
+    return f"https://www.aviasales.ru/search/{origin}{dep:%d%m}{dest}{ret:%d%m}{passengers}"
+
+
 def parse_items(items: list[dict], route_id: str, passengers: int = 1) -> list[Offer]:
     offers = []
     for it in items or []:
@@ -114,7 +119,12 @@ class TravelpayoutsProvider(Provider):
     def collect(self, res: SourceResult) -> None:
         cfg = self.ctx.cfg
         token = self.ctx.env["TRAVELPAYOUTS_TOKEN"]
-        pairs = month_pairs(cfg.window.start, cfg.window.end)
+        window = cfg.window
+        if window.min_days == (window.end - window.start).days:
+            # При фиксированных датах месячная выдача может вытеснить нужную пару за лимит.
+            pairs = [(window.start.isoformat(), window.end.isoformat())]
+        else:
+            pairs = month_pairs(window.start, window.end)
         for route in cfg.routes:
             dests = route_dests(route)
             for dest in dests:

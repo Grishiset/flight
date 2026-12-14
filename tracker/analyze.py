@@ -20,6 +20,9 @@ class RouteStatus:
     median: int | None = None
     median_points: int = 0
     reasons: list[str] = field(default_factory=list)
+    # Кэш за одного хранится отдельно от билетов, доступных на всю группу.
+    aviasales_reference: Offer | None = None
+    aviasales_url: str | None = None
 
     @property
     def is_deal(self) -> bool:
@@ -32,6 +35,8 @@ class RouteStatus:
             "threshold": self.threshold,
             "best": self.best.to_dict() if self.best else None,
             "top": [o.to_dict() for o in self.top],
+            "aviasales_reference": self.aviasales_reference.to_dict() if self.aviasales_reference else None,
+            "aviasales_url": self.aviasales_url,
             "by_source": {k: v.to_dict() for k, v in self.by_source.items()},
             "median": self.median,
             "median_points": self.median_points,

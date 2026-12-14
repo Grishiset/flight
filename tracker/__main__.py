@@ -33,7 +33,9 @@ def print_latest(latest: dict) -> None:
             for reason in r["reasons"]:
                 print(f"     → {reason}")
         else:
-            print(f"   {r['name']:<16} летних билетов не найдено")
+            print(f"   {r['name']:<16} нет подтверждённой цены")
+        if ref := r.get("aviasales_reference"):
+            print(f"      Aviasales (кэш за одного): {fmt_rub(ref['price_rub'])}  {ref['depart']} → {ref['ret']}")
     print("\nИсточники:")
     for k, v in latest["sources"].items():
         state = "пропущен: " + v["skipped"] if v["skipped"] else ("ок" if v["ok"] else "ОШИБКА")

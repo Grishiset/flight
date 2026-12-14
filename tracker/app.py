@@ -3,11 +3,11 @@ from __future__ import annotations
 
 import logging
 import os
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from .analyze import evaluate, pick_alerts
+from .analyze import RouteStatus, evaluate, pick_alerts, summer_only
 from .config import Config
 from .fx import load_rates
 from .http import Browser, client
@@ -16,6 +16,7 @@ from .notify import Telegram, alert_message, digest_message
 from .providers import ALL_PROVIDERS
 from .providers.base import Context
 from .providers.google_direct import manual_search
+from .providers.travelpayouts import search_url as aviasales_url
 from .site import build_site
 from .store import Store
 
@@ -41,7 +42,7 @@ def collect(ctx: Context, only: list[str] | None = None) -> list[SourceResult]:
     for cls in ALL_PROVIDERS:
         if only and cls.name not in only:
             continue
-        if ctx.cfg.passengers > 1 and cls.name != "google_flights":
+        if ctx.cfg.passengers > 1 and cls.name not in ("google_flights", "travelpayouts"):
             reason = "источник не проверяет наличие мест на всю группу"
             if not ctx.cfg.source(cls.name).get("enabled", True):
                 reason = "выключен в config.yaml"
@@ -57,6 +58,28 @@ def collect(ctx: Context, only: list[str] | None = None) -> list[SourceResult]:
                 log.warning("  %s", e)
         results.append(res)
     return results
+
+
+def add_aviasales_references(cfg: Config, statuses: list[RouteStatus], results: list[SourceResult], today: date) -> None:
+    if cfg.passengers == 1 or not cfg.source("travelpayouts").get("enabled", True):
+        return
+    cache = next((r for r in results if r.source == "travelpayouts"), None)
+    if cache is None:
+        return
+    candidates = summer_only(cache.offers, cfg)
+    for st in statuses:
+        ref = min((o for o in candidates if o.route_id == st.route_id and o.depart >= today
+                   and o.quoted_passengers is None), key=lambda o: o.price_rub, default=None)
+        st.aviasales_reference = ref
+        route = cfg.route(st.route_id)
+        dest = route.city
+        if ref and route.city in route.airports and ref.destination in route.airports:
+            dest = ref.destination
+        target = ref or st.best
+        dep = target.depart if target else max(today, cfg.window.start)
+        ret = target.ret if target else dep + timedelta(days=cfg.window.min_days)
+        if cfg.window.contains(dep, ret):
+            st.aviasales_url = aviasales_url(cfg.origin_city, dest, dep, ret, cfg.passengers)
 
 
 def sources_summary(results: list[SourceResult], cfg: Config) -> dict:
@@ -108,6 +131,9 @@ def run(
         or (o.quoted_passengers == cfg.passengers and (o.total_price_rub or 0) > 0)
     ]
     statuses = evaluate(cfg, offers, comparable_history, now)
+    msk_now = now.astimezone(MSK)
+    msk_day = msk_now.date()
+    add_aviasales_references(cfg, statuses, results, msk_day)
     srcs = sources_summary(results, cfg)
 
     tg = Telegram(env.get("TELEGRAM_BOT_TOKEN"), env.get("TELEGRAM_CHAT_ID"), dry_run=dry_run)
@@ -121,8 +147,6 @@ def run(
 
     # 2. Отчёт — в первую проверку после digest_time_msk в подходящий день (по Москве),
     #    либо сразу, если попросили (FORCE_REPORT=1 / кнопка в GitHub Actions)
-    msk_now = now.astimezone(MSK)
-    msk_day = msk_now.date()
     due = report_due(cfg.alerts, msk_now) and state.get("last_digest") != msk_day.isoformat()
     forced = env.get("FORCE_REPORT") in ("1", "true", "True")
     if due or forced:
@@ -135,13 +159,14 @@ def run(
         sent.append("digest" if delivered or dry_run else "digest:not_delivered")
 
     # 3. Все источники падают несколько запусков подряд
-    active = [v for v in srcs.values() if not v["skipped"]]
+    # Работающий кэш за одного не должен скрывать сбой группового поиска.
+    active = [v for k, v in srcs.items() if not v["skipped"] and (cfg.passengers == 1 or k != "travelpayouts")]
     all_failed = bool(active) and all(v["offers"] == 0 and v["errors"] for v in active)
     state["failing_runs"] = state.get("failing_runs", 0) + 1 if all_failed else 0
     limit = int(cfg.alerts.get("failing_runs_to_warn", 3))
     if state["failing_runs"] == limit:
         errs = "; ".join(e for v in active for e in v["errors"][:1])[:600]
-        tg.send(f"⚠️ Трекер билетов: все источники не отвечают {limit} запуска подряд.\n{errs}")
+        tg.send(f"⚠️ Трекер билетов: поиск цен на весь состав не отвечает {limit} запуска подряд.\n{errs}")
         sent.append("health")
 
     # 4. Сохранить

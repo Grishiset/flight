@@ -109,7 +109,9 @@
     else if (withPrice.length) {
       const r = withPrice[0];
       $('lede').textContent = `Ни одна летняя цена пока не дошла до порога. Ближе всего — ${r.name}: ${total(r.best, N)}${N > 1 ? ` на ${N} чел. (${rub(r.best.price_rub)} с человека)` : ''}, на ${Math.round((r.best.price_rub / r.threshold - 1) * 100)}% выше порога.`;
-    } else $('lede').textContent = 'Пока нет свежих цен. Проверьте нужное направление в Google Flights.';
+    } else if (routes.some((r) => r.aviasales_reference)) {
+      $('lede').textContent = 'Цены Aviasales указаны за одного. Проверьте стоимость и наличие мест на всю группу по ссылкам в карточках.';
+    } else $('lede').textContent = 'Свежих цен пока нет. Проверьте нужное направление по ссылкам в карточках.';
 
     const cards = $('cards'); cards.replaceChildren();
     routes.forEach((r, i) => {
@@ -134,15 +136,28 @@
         if (others.length) c.append(el('div', 'sub', 'Другие источники: ' + others.join(' · ')));
         c.append(buyLinks(b));
       } else {
-        c.append(el('div', 'price none', 'Нет свежей цены'));
+        if (!r.aviasales_reference) c.append(el('div', 'price none', 'Нет свежей цены'));
         c.append(el('div', 'sub', `Порог ${rub(r.threshold)}${pp}`));
-        if (r.search_url) {
-          const link = el('a', 'btn', 'Проверить в Google Flights');
-          link.href = r.search_url;
+      }
+      const ref = r.aviasales_reference;
+      if (ref) {
+        c.append(el('div', 'sub', 'Ориентир Aviasales · кэш'));
+        c.append(el('div', r.best ? 'sub' : 'price none', `${rub(ref.price_rub)} за одного`));
+        c.append(el('div', 'sub', [`${d(ref.depart)} → ${d(ref.ret)}`, ref.airline,
+          ref.stops != null ? `пересадок: ${ref.stops}` : null].filter(Boolean).join(' · ')));
+        c.append(el('div', 'sub', `Наличие мест на ${N} чел. в Aviasales не проверено`));
+      }
+      if (r.aviasales_url || r.search_url) {
+        const links = el('div', 'buy');
+        for (const [label, url] of [[`Aviasales на ${N} чел.`, r.aviasales_url], ['Google Flights', r.search_url]]) {
+          if (!url) continue;
+          const link = el('a', 'btn', label);
+          link.href = url;
           link.target = '_blank';
           link.rel = 'noopener';
-          c.append(link);
+          links.append(link);
         }
+        c.append(links);
       }
       c.append(sparkline(data.history[r.route_id] || [], r.threshold, color(i)));
       cards.append(c);
