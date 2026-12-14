@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T20:57:43+00:00",
+ "at": "2026-12-14T21:20:16+00:00",
  "window": {
   "start": "2027-07-17",
   "end": "2027-08-07",
@@ -17,6 +17,8 @@
    "threshold": 42500,
    "best": null,
    "top": [],
+   "aviasales_reference": null,
+   "aviasales_url": "https://www.aviasales.ru/search/MOW1707SEL07083",
    "by_source": {},
    "median": null,
    "median_points": 0,
@@ -30,6 +32,35 @@
    "threshold": 43900,
    "best": null,
    "top": [],
+   "aviasales_reference": {
+    "route_id": "TYO",
+    "source": "travelpayouts",
+    "price_rub": 93848,
+    "depart": "2027-07-17",
+    "ret": "2027-08-07",
+    "airline": "China Southern",
+    "stops": 1,
+    "origin": "SVO",
+    "destination": "NRT",
+    "link": "https://www.aviasales.ru/search/MOW1707TYO07083?t=CZ18158589001816004400002065SVOCANNRT18176490001817748300002015NRTPEKSVO_fd081383e1fc9ddcdce3dd5d22749d7e_93503&search_date=11122026&expected_price_uuid=01a263ac-ea9d-8030-2723-f64df9d229e1&static_fare_key=TY%7CP1%7CH1%7CL1_1_23%7CCH1%7CR1%7CTBC1&itinerary_key=D6yApB-IKDagY0Bg8JBbYQ&expected_price_source=share&expected_price_currency=rub&expected_price=93848",
+    "price_orig": 93848,
+    "currency_orig": "RUB",
+    "note": null,
+    "typical_range": null,
+    "via": null,
+    "legs": null,
+    "extra_rub": 0,
+    "quoted_passengers": null,
+    "total_price_rub": null,
+    "days": 21,
+    "airline_sites": [
+     {
+      "name": "China Southern",
+      "url": "https://www.csair.com/ru/ru/"
+     }
+    ]
+   },
+   "aviasales_url": "https://www.aviasales.ru/search/MOW1707TYO07083",
    "by_source": {},
    "median": 54833,
    "median_points": 25,
@@ -43,6 +74,8 @@
    "threshold": 65800,
    "best": null,
    "top": [],
+   "aviasales_reference": null,
+   "aviasales_url": "https://www.aviasales.ru/search/MOW1707NYC07083",
    "by_source": {},
    "median": 105520,
    "median_points": 29,
@@ -56,6 +89,30 @@
    "threshold": 72000,
    "best": null,
    "top": [],
+   "aviasales_reference": {
+    "route_id": "LAX",
+    "source": "travelpayouts",
+    "price_rub": 137826,
+    "depart": "2027-07-17",
+    "ret": "2027-08-07",
+    "airline": "Победа",
+    "stops": 2,
+    "origin": "VKO",
+    "destination": "LAX",
+    "link": "https://www.aviasales.ru/search/MOW1707LAX07083?t=TK18158619001815908400001375VKOLEDISTLAX18176721001817835600002125LAXLHRISTVKO_fc0f9130e7a2f36d088172b1d85ce87f_139041&search_date=08122026&expected_price_uuid=01a25548-16b5-8030-6883-c82e45118be7&static_fare_key=TY%7CP0%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=9WQ8EZbb_fmA_q-3whmDEw&expected_price_source=share&expected_price_currency=rub&expected_price=137826",
+    "price_orig": 137826,
+    "currency_orig": "RUB",
+    "note": null,
+    "typical_range": null,
+    "via": null,
+    "legs": null,
+    "extra_rub": 0,
+    "quoted_passengers": null,
+    "total_price_rub": null,
+    "days": 21,
+    "airline_sites": []
+   },
+   "aviasales_url": "https://www.aviasales.ru/search/MOW1707LAX07083",
    "by_source": {},
    "median": null,
    "median_points": 0,
@@ -69,6 +126,8 @@
    "threshold": 66900,
    "best": null,
    "top": [],
+   "aviasales_reference": null,
+   "aviasales_url": "https://www.aviasales.ru/search/MOW1707AKL07083",
    "by_source": {},
    "median": null,
    "median_points": 0,
@@ -79,10 +138,10 @@
  ],
  "sources": {
   "travelpayouts": {
-   "ok": false,
-   "skipped": "источник не проверяет наличие мест на всю группу",
-   "offers": 0,
-   "summer": 0,
+   "ok": true,
+   "skipped": null,
+   "offers": 111,
+   "summer": 111,
    "errors": []
   },
   "self_transfer": {
@@ -101,6 +160,7 @@
     "SEL 2027-07-17 → 2027-08-07: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
     "TYO 2027-07-17 → 2027-08-07: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
     "NYC 2027-07-17 → 2027-08-07: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "LAX 2027-07-17 → 2027-08-07: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
     "NZ 2027-07-17 → 2027-08-07: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead."
    ]
   },
