@@ -90,7 +90,7 @@ def test_messages_escape_html():
 
 def test_full_run(tmp_path, monkeypatch):
     cfg = summer_config()
-    cfg.passengers = 1
+    cfg.adults, cfg.children_12_plus = 1, 0
     cfg.alerts["digest_days"] = None   # отчёт проверяется отдельно
     store = Store(tmp_path / "data")
     results = [
@@ -272,7 +272,9 @@ def test_digest_without_price_sources():
     cfg = load_config("config.yaml")
     msg = digest_message(evaluate(cfg, [], [], NOW), {}, now=NOW, passengers=3, cfg=cfg)
     assert "Открыть Google Flights" in msg
-    assert msg.count("for%203%20adults") == len(cfg.routes)
+    assert "2 взрослых и 1 ребёнок (12+)" in msg
+    assert msg.count("Поиск на 3 чел.") == len(cfg.routes)
+    assert msg.count("tfs=") == len(cfg.routes)
     assert msg.count("нет свежей цены на всю группу") == len(cfg.routes)
 
 
@@ -298,3 +300,24 @@ def test_group_run_excludes_estimates_and_other_party_sizes(tmp_path, monkeypatc
     assert "150\u202f001\u00a0₽" in sent[0] and "минимум за неделю" not in sent[0]
     data = json.loads((tmp_path / "public" / "data.json").read_text())
     assert data["history"]["SEL"] == [[NOW.isoformat(), 50000]]
+    assert data["latest"]["party_label"] == "2 взрослых и 1 ребёнок (12+)"
+    assert data["latest"]["passengers"] == 3
+    assert "tfs=" in data["latest"]["routes"][1]["search_url"]
+
+
+def test_party_config_and_alert(tmp_path):
+    import yaml
+    from pathlib import Path
+
+    cfg = summer_config()
+    assert (cfg.adults, cfg.children_12_plus, cfg.passengers) == (2, 1, 3)
+    sts = evaluate(cfg, [offer("SEL", 40000, quoted_passengers=3, total_price_rub=120001)], [], NOW)
+    msg = alert_message([sts[0]], passengers=cfg.passengers, party_label=cfg.party_label)
+    assert "2 взрослых и 1 ребёнок (12+)" in msg and "120\u202f001" in msg
+
+    raw = yaml.safe_load(Path("config.yaml").read_text())
+    raw["passengers"] = 3
+    path = tmp_path / "legacy.yaml"
+    path.write_text(yaml.safe_dump(raw))
+    legacy = load_config(path)
+    assert legacy.passengers == 3 and legacy.party_label == "3 взрослых"

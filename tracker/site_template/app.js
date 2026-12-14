@@ -94,12 +94,13 @@
     const L = data.latest;
     const N = L.passengers || 1;
     window.__N = N;
+    const party = L.party_label || (N > 1 ? N + ' взрослых' : '1 взрослый');
     const pp = N > 1 ? ' с чел.' : '';
     const routes = L.routes;
     const at = new Date(L.at);
     const { min_days, max_days } = L.window;
     const days = min_days === max_days ? min_days : `${min_days}–${max_days}`;
-    $('meta').textContent = `Туда-обратно, ${N > 1 ? N + ' взрослых (крупно — сумма на всех)' : '1 взрослый'}, эконом. Лето: ${d(L.window.start)} – ${d(L.window.end)} ${L.window.end.slice(0, 4)}, поездка ${days} дн. ` +
+    $('meta').textContent = `${party} · эконом · туда и обратно. ${N > 1 ? 'Крупно указана сумма на всех. ' : ''}${d(L.window.start)} – ${d(L.window.end)} ${L.window.end.slice(0, 4)}, поездка ${days} дн. ` +
       `Последняя проверка: ${at.toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Moscow' })} по Москве.`;
 
     const deals = routes.filter((r) => r.is_deal);
@@ -108,7 +109,7 @@
     else if (withPrice.length) {
       const r = withPrice[0];
       $('lede').textContent = `Ни одна летняя цена пока не дошла до порога. Ближе всего — ${r.name}: ${total(r.best, N)}${N > 1 ? ` на ${N} чел. (${rub(r.best.price_rub)} с человека)` : ''}, на ${Math.round((r.best.price_rub / r.threshold - 1) * 100)}% выше порога.`;
-    } else $('lede').textContent = 'Летних билетов в выдаче пока нет ни по одному направлению.';
+    } else $('lede').textContent = 'Пока нет свежих цен. Проверьте нужное направление в Google Flights.';
 
     const cards = $('cards'); cards.replaceChildren();
     routes.forEach((r, i) => {
@@ -133,8 +134,15 @@
         if (others.length) c.append(el('div', 'sub', 'Другие источники: ' + others.join(' · ')));
         c.append(buyLinks(b));
       } else {
-        c.append(el('div', 'price none', 'Летних билетов пока нет'));
+        c.append(el('div', 'price none', 'Нет свежей цены'));
         c.append(el('div', 'sub', `Порог ${rub(r.threshold)}${pp}`));
+        if (r.search_url) {
+          const link = el('a', 'btn', 'Проверить в Google Flights');
+          link.href = r.search_url;
+          link.target = '_blank';
+          link.rel = 'noopener';
+          c.append(link);
+        }
       }
       c.append(sparkline(data.history[r.route_id] || [], r.threshold, color(i)));
       cards.append(c);
