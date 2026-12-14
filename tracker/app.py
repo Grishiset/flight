@@ -41,7 +41,7 @@ def collect(ctx: Context, only: list[str] | None = None) -> list[SourceResult]:
     for cls in ALL_PROVIDERS:
         if only and cls.name not in only:
             continue
-        if ctx.cfg.passengers > 1 and cls.name != "google_flights":
+        if ctx.cfg.passengers > 1 and cls.name not in ("google_flights", "travelpayouts"):
             reason = "источник не проверяет наличие мест на всю группу"
             if not ctx.cfg.source(cls.name).get("enabled", True):
                 reason = "выключен в config.yaml"

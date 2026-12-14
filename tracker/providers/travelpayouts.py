@@ -114,7 +114,12 @@ class TravelpayoutsProvider(Provider):
     def collect(self, res: SourceResult) -> None:
         cfg = self.ctx.cfg
         token = self.ctx.env["TRAVELPAYOUTS_TOKEN"]
-        pairs = month_pairs(cfg.window.start, cfg.window.end)
+        window = cfg.window
+        if window.min_days == (window.end - window.start).days:
+            # При фиксированных датах месячная выдача может вытеснить нужную пару за лимит.
+            pairs = [(window.start.isoformat(), window.end.isoformat())]
+        else:
+            pairs = month_pairs(window.start, window.end)
         for route in cfg.routes:
             dests = route_dests(route)
             for dest in dests:
