@@ -1,19 +1,10 @@
 {
  "alerts": {},
  "last_digest": "2026-12-14",
- "failing_runs": 11,
+ "failing_runs": 12,
  "google_flights": {
   "direct_passengers": 3,
-  "direct_last_dates": {
-   "TYO": [
-    "2027-06-01",
-    "2027-06-15"
-   ],
-   "NYC": [
-    "2027-06-13",
-    "2027-06-23"
-   ]
-  },
-  "direct_cursor": 94
+  "direct_last_dates": {},
+  "direct_cursor": 0
  }
 }
