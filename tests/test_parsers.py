@@ -154,7 +154,8 @@ def test_google_flights():
 def test_date_plan():
     from tracker.config import load_config
     cfg = load_config("config.yaml")
-    plan = date_plan(cfg, [10, 14], 7)
+    opts = cfg.source("google_flights")
+    plan = date_plan(cfg, opts["trip_days"], opts["every_days"])
     assert plan
     for rid, dep, ret in plan:
         assert cfg.window.contains(dep, ret)

@@ -97,7 +97,9 @@
     const pp = N > 1 ? ' с чел.' : '';
     const routes = L.routes;
     const at = new Date(L.at);
-    $('meta').textContent = `Туда-обратно, ${N > 1 ? N + ' взрослых (крупно — сумма на всех)' : '1 взрослый'}, эконом. Лето: ${d(L.window.start)} – ${d(L.window.end)} ${L.window.end.slice(0, 4)}, поездка ${L.window.min_days}–${L.window.max_days} дн. ` +
+    const { min_days, max_days } = L.window;
+    const days = min_days === max_days ? min_days : `${min_days}–${max_days}`;
+    $('meta').textContent = `Туда-обратно, ${N > 1 ? N + ' взрослых (крупно — сумма на всех)' : '1 взрослый'}, эконом. Лето: ${d(L.window.start)} – ${d(L.window.end)} ${L.window.end.slice(0, 4)}, поездка ${days} дн. ` +
       `Последняя проверка: ${at.toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Moscow' })} по Москве.`;
 
     const deals = routes.filter((r) => r.is_deal);

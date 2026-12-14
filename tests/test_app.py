@@ -3,7 +3,7 @@ from datetime import date, datetime, timedelta, timezone
 
 from tracker.analyze import evaluate, pick_alerts
 from tracker.app import run
-from tracker.config import load_config
+from tracker.config import Window, load_config
 from tracker.models import Offer, SourceResult
 from tracker.notify import alert_message, digest_message
 from tracker.store import Store
@@ -11,12 +11,18 @@ from tracker.store import Store
 NOW = datetime(2026, 11, 17, 8, 17, tzinfo=timezone.utc)   # вторник
 
 
+def summer_config():
+    cfg = load_config("config.yaml")
+    cfg.window = Window(date(2027, 6, 1), date(2027, 8, 31), 5, 30)
+    return cfg
+
+
 def offer(route, price, dep=date(2027, 7, 1), days=14, source="travelpayouts", **kw):
     return Offer(route_id=route, source=source, price_rub=price, depart=dep, ret=dep + timedelta(days=days), **kw)
 
 
 def test_window_filter_and_best():
-    cfg = load_config("config.yaml")
+    cfg = summer_config()
     offers = [
         offer("SEL", 30000, dep=date(2027, 5, 25)),          # вылет до лета
         offer("SEL", 31000, dep=date(2027, 8, 25)),          # возврат после лета
@@ -34,7 +40,7 @@ def test_window_filter_and_best():
 
 
 def test_baseline_drop():
-    cfg = load_config("config.yaml")
+    cfg = summer_config()
     history = [{"at": (NOW - timedelta(hours=4 * i)).isoformat(), "routes": {"TYO": {"best": 60000}}} for i in range(1, 15)]
     sts = {s.route_id: s for s in evaluate(cfg, [offer("TYO", 50000)], history, NOW)}
     assert sts["TYO"].median == 60000
@@ -44,14 +50,14 @@ def test_baseline_drop():
 
 
 def test_google_typical():
-    cfg = load_config("config.yaml")
+    cfg = summer_config()
     o = offer("NYC", 66000, source="google_flights", typical_range=[70000, 95000])
     st = {s.route_id: s for s in evaluate(cfg, [o], [], NOW)}["NYC"]
     assert any("Google" in r for r in st.reasons)
 
 
 def test_alert_dedupe():
-    cfg = load_config("config.yaml")
+    cfg = summer_config()
     state = {}
     s1 = evaluate(cfg, [offer("SEL", 41000)], [], NOW)
     assert [s.route_id for s in pick_alerts(s1, state, cfg, NOW)] == ["SEL"]
@@ -73,7 +79,7 @@ def test_alert_dedupe():
 
 
 def test_messages_escape_html():
-    cfg = load_config("config.yaml")
+    cfg = summer_config()
     sts = evaluate(cfg, [offer("SEL", 41000, airline="A&B <Air>", link="https://x.ru/?a=1&b=2")], [], NOW)
     msg = alert_message([s for s in sts if s.is_deal], "https://me.github.io/flight-tracker/")
     assert "A&amp;B &lt;Air&gt;" in msg and "a=1&amp;b=2" in msg and "Сеул" in msg
@@ -83,7 +89,7 @@ def test_messages_escape_html():
 
 
 def test_full_run(tmp_path, monkeypatch):
-    cfg = load_config("config.yaml")
+    cfg = summer_config()
     cfg.passengers = 1
     cfg.alerts["digest_days"] = None   # отчёт проверяется отдельно
     store = Store(tmp_path / "data")
@@ -141,7 +147,7 @@ def test_daily_report_at_900(tmp_path, monkeypatch):
 
 def test_report_dynamics():
     from tracker.notify import digest_message
-    cfg = load_config("config.yaml")
+    cfg = summer_config()
     hist = [
         {"at": (NOW - timedelta(days=10)).isoformat(), "routes": {"SEL": {"best": 50000}}},
         {"at": (NOW - timedelta(days=3)).isoformat(), "routes": {"SEL": {"best": 45000}}},
@@ -195,7 +201,7 @@ def test_telegram_many_recipients(monkeypatch):
 def test_passengers_everywhere():
     from tracker.notify import alert_message
     from tracker.providers.google_flights import parse_response
-    cfg = load_config("config.yaml")
+    cfg = summer_config()
     assert cfg.passengers == 3
     sts = evaluate(cfg, [offer("SEL", 41000)], [], NOW)
     msg = alert_message([s for s in sts if s.is_deal], None, passengers=3)
@@ -220,7 +226,7 @@ def test_buy_links():
     st = offer("NYC", 75000, source="self_transfer", airline="Uzbekistan Airways / Turkish Airlines", legs=[{}])
     lk = buy_links(st, 3)
     assert "uzairways" in lk and "turkishairlines" in lk and "Google" not in lk
-    cfg = load_config("config.yaml")
+    cfg = summer_config()
     msg = digest_message(evaluate(cfg, [o], [], NOW), {}, None, passengers=3)
     assert "csair.com" in msg and "Поиск на всю группу" in msg
     assert o.to_dict()["airline_sites"] == [{"name": "China Southern", "url": "https://www.csair.com/ru/ru/"}]
@@ -271,7 +277,7 @@ def test_digest_without_price_sources():
 
 
 def test_group_run_excludes_estimates_and_other_party_sizes(tmp_path, monkeypatch):
-    cfg = load_config("config.yaml")
+    cfg = summer_config()
     store = Store(tmp_path / "data")
     store.save_history([{"at": (NOW - timedelta(days=1)).isoformat(), "routes": {"SEL": {"best": 20000}}}])
     monkeypatch.setattr("tracker.app.load_rates", lambda http, fb: __import__("tracker.fx", fromlist=["Rates"]).Rates(fb, "test"))
