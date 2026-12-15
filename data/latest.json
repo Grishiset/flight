@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T02:15:33+00:00",
+ "at": "2026-12-15T06:00:58+00:00",
  "window": {
   "start": "2027-07-17",
   "end": "2027-08-07",
@@ -152,16 +152,11 @@
    "errors": []
   },
   "google_flights": {
-   "ok": false,
+   "ok": true,
    "skipped": null,
    "offers": 0,
    "summer": 0,
-   "errors": [
-    "SEL 2027-07-17 → 2027-08-07: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "TYO 2027-07-17 → 2027-08-07: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "NYC 2027-07-17 → 2027-08-07: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "NZ 2027-07-17 → 2027-08-07: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead."
-   ]
+   "errors": []
   },
   "etihad": {
    "ok": false,
@@ -178,5 +173,7 @@
    "errors": []
   }
  },
- "sent": []
+ "sent": [
+  "digest"
+ ]
 }
