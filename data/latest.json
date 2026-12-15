@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T06:00:58+00:00",
+ "at": "2026-12-15T19:36:00+00:00",
  "window": {
   "start": "2027-07-17",
   "end": "2027-08-07",
@@ -89,29 +89,7 @@
    "threshold": 72000,
    "best": null,
    "top": [],
-   "aviasales_reference": {
-    "route_id": "LAX",
-    "source": "travelpayouts",
-    "price_rub": 137826,
-    "depart": "2027-07-17",
-    "ret": "2027-08-07",
-    "airline": "Победа",
-    "stops": 2,
-    "origin": "VKO",
-    "destination": "LAX",
-    "link": "https://www.aviasales.ru/search/MOW1707LAX07083?t=TK18158619001815908400001375VKOLEDISTLAX18176721001817835600002125LAXLHRISTVKO_fc0f9130e7a2f36d088172b1d85ce87f_139041&search_date=08122026&expected_price_uuid=01a25548-16b5-8030-6883-c82e45118be7&static_fare_key=TY%7CP0%7CH1%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=9WQ8EZbb_fmA_q-3whmDEw&expected_price_source=share&expected_price_currency=rub&expected_price=137826",
-    "price_orig": 137826,
-    "currency_orig": "RUB",
-    "note": null,
-    "typical_range": null,
-    "via": null,
-    "legs": null,
-    "extra_rub": 0,
-    "quoted_passengers": null,
-    "total_price_rub": null,
-    "days": 21,
-    "airline_sites": []
-   },
+   "aviasales_reference": null,
    "aviasales_url": "https://www.aviasales.ru/search/MOW1707LAX07083",
    "by_source": {},
    "median": null,
@@ -140,8 +118,8 @@
   "travelpayouts": {
    "ok": true,
    "skipped": null,
-   "offers": 111,
-   "summer": 111,
+   "offers": 58,
+   "summer": 58,
    "errors": []
   },
   "self_transfer": {
@@ -173,7 +151,5 @@
    "errors": []
   }
  },
- "sent": [
-  "digest"
- ]
+ "sent": []
 }
