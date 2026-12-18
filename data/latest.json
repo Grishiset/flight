@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T06:05:16+00:00",
+ "at": "2026-12-18T11:45:17+00:00",
  "window": {
   "start": "2027-07-17",
   "end": "2027-08-07",
@@ -32,34 +32,7 @@
    "threshold": 43900,
    "best": null,
    "top": [],
-   "aviasales_reference": {
-    "route_id": "TYO",
-    "source": "travelpayouts",
-    "price_rub": 93848,
-    "depart": "2027-07-17",
-    "ret": "2027-08-07",
-    "airline": "China Southern",
-    "stops": 1,
-    "origin": "SVO",
-    "destination": "NRT",
-    "link": "https://www.aviasales.ru/search/MOW1707TYO07083?t=CZ18158589001816004400002065SVOCANNRT18176490001817748300002015NRTPEKSVO_fd081383e1fc9ddcdce3dd5d22749d7e_93503&search_date=11122026&expected_price_uuid=01a263ac-ea9d-8030-2723-f64df9d229e1&static_fare_key=TY%7CP1%7CH1%7CL1_1_23%7CCH1%7CR1%7CTBC1&itinerary_key=D6yApB-IKDagY0Bg8JBbYQ&expected_price_source=share&expected_price_currency=rub&expected_price=93848",
-    "price_orig": 93848,
-    "currency_orig": "RUB",
-    "note": null,
-    "typical_range": null,
-    "via": null,
-    "legs": null,
-    "extra_rub": 0,
-    "quoted_passengers": null,
-    "total_price_rub": null,
-    "days": 21,
-    "airline_sites": [
-     {
-      "name": "China Southern",
-      "url": "https://www.csair.com/ru/ru/"
-     }
-    ]
-   },
+   "aviasales_reference": null,
    "aviasales_url": "https://www.aviasales.ru/search/MOW1707TYO07083",
    "by_source": {},
    "median": 54833,
@@ -118,8 +91,8 @@
   "travelpayouts": {
    "ok": true,
    "skipped": null,
-   "offers": 58,
-   "summer": 58,
+   "offers": 0,
+   "summer": 0,
    "errors": []
   },
   "self_transfer": {
@@ -157,7 +130,5 @@
    "errors": []
   }
  },
- "sent": [
-  "digest"
- ]
+ "sent": []
 }
