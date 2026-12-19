@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T20:33:29+00:00",
+ "at": "2026-12-19T05:18:08+00:00",
  "window": {
   "start": "2027-07-17",
   "end": "2027-08-07",
@@ -108,7 +108,9 @@
    "offers": 0,
    "summer": 0,
    "errors": [
+    "SEL 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
     "TYO 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
+    "NYC 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
     "LAX 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
     "NZ 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range"
    ]
