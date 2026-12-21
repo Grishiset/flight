@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21T15:50:25+00:00",
+ "at": "2026-12-21T17:57:07+00:00",
  "window": {
   "start": "2027-07-17",
   "end": "2027-08-07",
@@ -108,11 +108,10 @@
    "offers": 0,
    "summer": 0,
    "errors": [
-    "SEL 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
     "TYO 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
     "NYC 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
     "LAX 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
-    "NZ 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range"
+    "NZ 2027-07-17 → 2027-08-07: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead."
    ]
   },
   "etihad": {
