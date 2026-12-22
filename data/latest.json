@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T02:11:21+00:00",
+ "at": "2026-12-22T06:05:47+00:00",
  "window": {
   "start": "2027-07-17",
   "end": "2027-08-07",
@@ -108,11 +108,11 @@
    "offers": 0,
    "summer": 0,
    "errors": [
-    "SEL 2027-07-17 → 2027-08-07: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "TYO 2027-07-17 → 2027-08-07: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "NYC 2027-07-17 → 2027-08-07: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "LAX 2027-07-17 → 2027-08-07: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "NZ 2027-07-17 → 2027-08-07: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead."
+    "SEL 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
+    "TYO 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
+    "NYC 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
+    "LAX 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
+    "NZ 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range"
    ]
   },
   "etihad": {
@@ -130,5 +130,7 @@
    "errors": []
   }
  },
- "sent": []
+ "sent": [
+  "digest"
+ ]
 }
