@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T00:25:34+00:00",
+ "at": "2026-12-24T06:00:50+00:00",
  "window": {
   "start": "2027-07-17",
   "end": "2027-08-07",
@@ -36,7 +36,7 @@
    "aviasales_url": "https://www.aviasales.ru/search/MOW1707TYO07083",
    "by_source": {},
    "median": 54833,
-   "median_points": 25,
+   "median_points": 24,
    "reasons": [],
    "is_deal": false,
    "search_url": "https://www.google.com/travel/flights?tfs=CBwQAhpCEgoyMDI3LTA3LTE3agcIARIDU1ZPagcIARIDRE1FagcIARIDVktPagcIARIDWklBcgcIARIDTlJUcgcIARIDSE5EGkISCjIwMjctMDgtMDdqBwgBEgNOUlRqBwgBEgNITkRyBwgBEgNTVk9yBwgBEgNETUVyBwgBEgNWS09yBwgBEgNaSUFAAUABQAFIAXABmAEB&hl=ru&gl=RU&curr=RUB"
@@ -108,8 +108,10 @@
    "offers": 0,
    "summer": 0,
    "errors": [
+    "SEL 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
     "TYO 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
-    "NYC 2027-07-17 → 2027-08-07: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "NYC 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
+    "LAX 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
     "NZ 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range"
    ]
   },
@@ -128,5 +130,7 @@
    "errors": []
   }
  },
- "sent": []
+ "sent": [
+  "digest"
+ ]
 }
