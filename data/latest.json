@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T11:34:55+00:00",
+ "at": "2026-12-25T12:48:23+00:00",
  "window": {
   "start": "2027-07-17",
   "end": "2027-08-07",
@@ -47,7 +47,34 @@
    "threshold": 65800,
    "best": null,
    "top": [],
-   "aviasales_reference": null,
+   "aviasales_reference": {
+    "route_id": "NYC",
+    "source": "travelpayouts",
+    "price_rub": 100042,
+    "depart": "2027-07-17",
+    "ret": "2027-08-07",
+    "airline": "AJet",
+    "stops": 3,
+    "origin": "VKO",
+    "destination": "JFK",
+    "link": "https://www.aviasales.ru/search/MOW1707NYC07083?t=LO18158007001815925200002495VKOESBSAWISTWAWJFK18176604001817870700003085JFKWAWISTSAWESBVKO_efbb5ae8bee4233c7bc3d1b35442d3ff_100042&search_date=25122026&expected_price_uuid=01a2ad34-2f9d-8030-eab3-3344ef4316a5&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=2ALyRuS0SB0csyTxJv7pkg&expected_price_source=share&expected_price_currency=rub&expected_price=100042",
+    "price_orig": 100042,
+    "currency_orig": "RUB",
+    "note": null,
+    "typical_range": null,
+    "via": null,
+    "legs": null,
+    "extra_rub": 0,
+    "quoted_passengers": null,
+    "total_price_rub": null,
+    "days": 21,
+    "airline_sites": [
+     {
+      "name": "AJet",
+      "url": "https://ajet.com/"
+     }
+    ]
+   },
    "aviasales_url": "https://www.aviasales.ru/search/MOW1707NYC07083",
    "by_source": {},
    "median": 105520,
@@ -91,8 +118,8 @@
   "travelpayouts": {
    "ok": true,
    "skipped": null,
-   "offers": 0,
-   "summer": 0,
+   "offers": 36,
+   "summer": 36,
    "errors": []
   },
   "self_transfer": {
@@ -108,11 +135,11 @@
    "offers": 0,
    "summer": 0,
    "errors": [
-    "SEL 2027-07-17 → 2027-08-07: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "TYO 2027-07-17 → 2027-08-07: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "NYC 2027-07-17 → 2027-08-07: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "LAX 2027-07-17 → 2027-08-07: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
-    "NZ 2027-07-17 → 2027-08-07: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead."
+    "SEL 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
+    "TYO 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
+    "NYC 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
+    "LAX 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
+    "NZ 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range"
    ]
   },
   "etihad": {
