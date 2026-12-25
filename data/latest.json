@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T14:05:14+00:00",
+ "at": "2026-12-25T18:45:15+00:00",
  "window": {
   "start": "2027-07-17",
   "end": "2027-08-07",
@@ -36,7 +36,7 @@
    "aviasales_url": "https://www.aviasales.ru/search/MOW1707TYO07083",
    "by_source": {},
    "median": 54833,
-   "median_points": 23,
+   "median_points": 22,
    "reasons": [],
    "is_deal": false,
    "search_url": "https://www.google.com/travel/flights?tfs=CBwQAhpCEgoyMDI3LTA3LTE3agcIARIDU1ZPagcIARIDRE1FagcIARIDVktPagcIARIDWklBcgcIARIDTlJUcgcIARIDSE5EGkISCjIwMjctMDgtMDdqBwgBEgNOUlRqBwgBEgNITkRyBwgBEgNTVk9yBwgBEgNETUVyBwgBEgNWS09yBwgBEgNaSUFAAUABQAFIAXABmAEB&hl=ru&gl=RU&curr=RUB"
@@ -77,8 +77,8 @@
    },
    "aviasales_url": "https://www.aviasales.ru/search/MOW1707NYC07083",
    "by_source": {},
-   "median": 105520,
-   "median_points": 29,
+   "median": 105521,
+   "median_points": 28,
    "reasons": [],
    "is_deal": false,
    "search_url": "https://www.google.com/travel/flights?tfs=CBwQAhpLEgoyMDI3LTA3LTE3agcIARIDU1ZPagcIARIDRE1FagcIARIDVktPagcIARIDWklBcgcIARIDSkZLcgcIARIDRVdScgcIARIDTEdBGksSCjIwMjctMDgtMDdqBwgBEgNKRktqBwgBEgNFV1JqBwgBEgNMR0FyBwgBEgNTVk9yBwgBEgNETUVyBwgBEgNWS09yBwgBEgNaSUFAAUABQAFIAXABmAEB&hl=ru&gl=RU&curr=RUB"
@@ -135,11 +135,11 @@
    "offers": 0,
    "summer": 0,
    "errors": [
-    "SEL 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
-    "TYO 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
-    "NYC 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
-    "LAX 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
-    "NZ 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range"
+    "SEL 2027-07-17 → 2027-08-07: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "TYO 2027-07-17 → 2027-08-07: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "NYC 2027-07-17 → 2027-08-07: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "LAX 2027-07-17 → 2027-08-07: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead.",
+    "NZ 2027-07-17 → 2027-08-07: Search page carried no ds:1 payload — Google may have changed the page shape, or served a consent/blocked page instead."
    ]
   },
   "etihad": {
