@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T05:58:18+00:00",
+ "at": "2026-12-26T06:01:45+00:00",
  "window": {
   "start": "2027-07-17",
   "end": "2027-08-07",
@@ -36,7 +36,7 @@
    "aviasales_url": "https://www.aviasales.ru/search/MOW1707TYO07083",
    "by_source": {},
    "median": 54833,
-   "median_points": 21,
+   "median_points": 20,
    "reasons": [],
    "is_deal": false,
    "search_url": "https://www.google.com/travel/flights?tfs=CBwQAhpCEgoyMDI3LTA3LTE3agcIARIDU1ZPagcIARIDRE1FagcIARIDVktPagcIARIDWklBcgcIARIDTlJUcgcIARIDSE5EGkISCjIwMjctMDgtMDdqBwgBEgNOUlRqBwgBEgNITkRyBwgBEgNTVk9yBwgBEgNETUVyBwgBEgNWS09yBwgBEgNaSUFAAUABQAFIAXABmAEB&hl=ru&gl=RU&curr=RUB"
@@ -157,5 +157,7 @@
    "errors": []
   }
  },
- "sent": []
+ "sent": [
+  "digest"
+ ]
 }
