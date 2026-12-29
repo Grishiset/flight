@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29T15:20:17+00:00",
+ "at": "2026-12-29T22:15:18+00:00",
  "window": {
   "start": "2027-07-17",
   "end": "2027-08-07",
@@ -135,11 +135,11 @@
    "offers": 0,
    "summer": 0,
    "errors": [
-    "SEL 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
-    "TYO 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
-    "NYC 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
-    "LAX 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
-    "NZ 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range"
+    "SEL 2027-07-17 → 2027-08-07: Google Flights returned an error response (HTTP 429). The request may be malformed, rate-limited, or blocked.",
+    "TYO 2027-07-17 → 2027-08-07: Google Flights returned an error response (HTTP 429). The request may be malformed, rate-limited, or blocked.",
+    "NYC 2027-07-17 → 2027-08-07: Google Flights returned an error response (HTTP 429). The request may be malformed, rate-limited, or blocked.",
+    "LAX 2027-07-17 → 2027-08-07: Google Flights returned an error response (HTTP 429). The request may be malformed, rate-limited, or blocked.",
+    "NZ 2027-07-17 → 2027-08-07: Google Flights returned an error response (HTTP 429). The request may be malformed, rate-limited, or blocked."
    ]
   },
   "etihad": {
