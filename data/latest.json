@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29T22:15:18+00:00",
+ "at": "2026-12-30T06:05:36+00:00",
  "window": {
   "start": "2027-07-17",
   "end": "2027-08-07",
@@ -77,8 +77,8 @@
    },
    "aviasales_url": "https://www.aviasales.ru/search/MOW1707NYC07083",
    "by_source": {},
-   "median": 105520,
-   "median_points": 27,
+   "median": 105538,
+   "median_points": 26,
    "reasons": [],
    "is_deal": false,
    "search_url": "https://www.google.com/travel/flights?tfs=CBwQAhpLEgoyMDI3LTA3LTE3agcIARIDU1ZPagcIARIDRE1FagcIARIDVktPagcIARIDWklBcgcIARIDSkZLcgcIARIDRVdScgcIARIDTEdBGksSCjIwMjctMDgtMDdqBwgBEgNKRktqBwgBEgNFV1JqBwgBEgNMR0FyBwgBEgNTVk9yBwgBEgNETUVyBwgBEgNWS09yBwgBEgNaSUFAAUABQAFIAXABmAEB&hl=ru&gl=RU&curr=RUB"
@@ -135,11 +135,11 @@
    "offers": 0,
    "summer": 0,
    "errors": [
-    "SEL 2027-07-17 → 2027-08-07: Google Flights returned an error response (HTTP 429). The request may be malformed, rate-limited, or blocked.",
-    "TYO 2027-07-17 → 2027-08-07: Google Flights returned an error response (HTTP 429). The request may be malformed, rate-limited, or blocked.",
-    "NYC 2027-07-17 → 2027-08-07: Google Flights returned an error response (HTTP 429). The request may be malformed, rate-limited, or blocked.",
-    "LAX 2027-07-17 → 2027-08-07: Google Flights returned an error response (HTTP 429). The request may be malformed, rate-limited, or blocked.",
-    "NZ 2027-07-17 → 2027-08-07: Google Flights returned an error response (HTTP 429). The request may be malformed, rate-limited, or blocked."
+    "SEL 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
+    "TYO 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
+    "NYC 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
+    "LAX 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range",
+    "NZ 2027-07-17 → 2027-08-07: Shopping response shape changed — no flights array at inner[2]/[3]: list index out of range"
    ]
   },
   "etihad": {
@@ -157,5 +157,7 @@
    "errors": []
   }
  },
- "sent": []
+ "sent": [
+  "digest"
+ ]
 }
