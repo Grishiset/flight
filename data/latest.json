@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30T13:21:38+00:00",
+ "at": "2026-12-30T14:33:34+00:00",
  "window": {
   "start": "2027-07-17",
   "end": "2027-08-07",
@@ -92,15 +92,15 @@
    "aviasales_reference": {
     "route_id": "LAX",
     "source": "travelpayouts",
-    "price_rub": 134564,
+    "price_rub": 133749,
     "depart": "2027-07-17",
     "ret": "2027-08-07",
     "airline": "Royal Air Maroc",
     "stops": 2,
     "origin": "SVO",
     "destination": "LAX",
-    "link": "https://www.aviasales.ru/search/MOW1707LAX07083?t=AT18158136001815898800002020SVOCMNLAX18176718001817820000001870LAXLHRISTSAWVKO_86853381f2b7ce47df87b799488eed27_133749&search_date=30122026&expected_price_uuid=01a2c714-9153-8031-654b-313e1f42a55e&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=mSCfDCITWHcH06nFXMDUYA&expected_price_source=share&expected_price_currency=rub&expected_price=134564",
-    "price_orig": 134564,
+    "link": "https://www.aviasales.ru/search/MOW1707LAX07083?t=AT18158136001815898800002020SVOCMNLAX18176718001817820000001870LAXLHRISTSAWVKO_86853381f2b7ce47df87b799488eed27_133749&search_date=30122026&expected_price_uuid=01a2c714-9153-8031-654b-313e1f42a55e&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=mSCfDCITWHcH06nFXMDUYA&expected_price_source=share&expected_price_currency=rub&expected_price=133749",
+    "price_orig": 133749,
     "currency_orig": "RUB",
     "note": null,
     "typical_range": null,
