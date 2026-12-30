@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30T16:11:14+00:00",
+ "at": "2026-12-30T22:09:15+00:00",
  "window": {
   "start": "2027-07-17",
   "end": "2027-08-07",
@@ -36,7 +36,7 @@
    "aviasales_url": "https://www.aviasales.ru/search/MOW1707TYO07083",
    "by_source": {},
    "median": 54833,
-   "median_points": 20,
+   "median_points": 18,
    "reasons": [],
    "is_deal": false,
    "search_url": "https://www.google.com/travel/flights?tfs=CBwQAhpCEgoyMDI3LTA3LTE3agcIARIDU1ZPagcIARIDRE1FagcIARIDVktPagcIARIDWklBcgcIARIDTlJUcgcIARIDSE5EGkISCjIwMjctMDgtMDdqBwgBEgNOUlRqBwgBEgNITkRyBwgBEgNTVk9yBwgBEgNETUVyBwgBEgNWS09yBwgBEgNaSUFAAUABQAFIAXABmAEB&hl=ru&gl=RU&curr=RUB"
@@ -77,8 +77,8 @@
    },
    "aviasales_url": "https://www.aviasales.ru/search/MOW1707NYC07083",
    "by_source": {},
-   "median": 105538,
-   "median_points": 26,
+   "median": 105556,
+   "median_points": 24,
    "reasons": [],
    "is_deal": false,
    "search_url": "https://www.google.com/travel/flights?tfs=CBwQAhpLEgoyMDI3LTA3LTE3agcIARIDU1ZPagcIARIDRE1FagcIARIDVktPagcIARIDWklBcgcIARIDSkZLcgcIARIDRVdScgcIARIDTEdBGksSCjIwMjctMDgtMDdqBwgBEgNKRktqBwgBEgNFV1JqBwgBEgNMR0FyBwgBEgNTVk9yBwgBEgNETUVyBwgBEgNWS09yBwgBEgNaSUFAAUABQAFIAXABmAEB&hl=ru&gl=RU&curr=RUB"
@@ -92,15 +92,15 @@
    "aviasales_reference": {
     "route_id": "LAX",
     "source": "travelpayouts",
-    "price_rub": 135912,
+    "price_rub": 135382,
     "depart": "2027-07-17",
     "ret": "2027-08-07",
     "airline": "Royal Air Maroc",
     "stops": 2,
     "origin": "SVO",
     "destination": "LAX",
-    "link": "https://www.aviasales.ru/search/MOW1707LAX07083?t=AT18158136001815898800002020SVOCMNLAX18176718001817820000001870LAXLHRISTSAWVKO_86853381f2b7ce47df87b799488eed27_133749&search_date=30122026&expected_price_uuid=01a2c714-9153-8031-654b-313e1f42a55e&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=mSCfDCITWHcH06nFXMDUYA&expected_price_source=share&expected_price_currency=rub&expected_price=135912",
-    "price_orig": 135912,
+    "link": "https://www.aviasales.ru/search/MOW1707LAX07083?t=AT18158136001815898800002020SVOCMNLAX18176718001817820000001870LAXLHRISTSAWVKO_86853381f2b7ce47df87b799488eed27_133749&search_date=30122026&expected_price_uuid=01a2c714-9153-8031-654b-313e1f42a55e&static_fare_key=TY%7CP1%7CH0%7CL0%7CCH0%7CR0%7CTBC0&itinerary_key=mSCfDCITWHcH06nFXMDUYA&expected_price_source=share&expected_price_currency=rub&expected_price=135382",
+    "price_orig": 135382,
     "currency_orig": "RUB",
     "note": null,
     "typical_range": null,
